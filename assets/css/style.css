@@ -1,0 +1,161 @@
+/* =====================================================================
+   style.css — tampilan aplikasi, diturunkan dari panduan tampilan Bab 5.3 dokumen Tugas 10
+   (token warna, tipografi, tombol 4 keadaan, badge status stok).
+   ===================================================================== */
+:root {
+  --bg: #f3f5f2; --surface: #ffffff; --surface-2: #eaefe9; --line: #d5ddd3;
+  --fg: #1c2a22; --muted: #5b6b61;
+  --primary: #16604a; --primary-hover: #1d7a5e; --primary-press: #0e4334; --on-primary: #ffffff;
+  --ok: #1f7a3a; --ok-bg: #e1f2e5; --warn: #8a5a00; --warn-bg: #fdf0cf; --bad: #b3261e; --bad-bg: #fbe3e1;
+  --disabled: #c9d1c7; --on-disabled: #6f7a72;
+  --font: "Fira Sans", "Segoe UI", Arial, sans-serif;
+  --mono: "Consolas", "DejaVu Sans Mono", "Courier New", monospace;
+  --r: 8px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 var(--font); font-variant-numeric: tabular-nums; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; }
+p { margin: 0; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.right { text-align: right; }
+.warn-text { color: var(--warn); }
+
+/* ---------- Login (WF-01) ---------- */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px; }
+.login-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 32px 28px; display: grid; gap: 18px; }
+.h-login { font-size: 20px; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand-mark { width: 44px; height: 44px; border-radius: 10px; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-weight: 700; font-size: 17px; flex: none; }
+.brand b { display: block; font-size: 16px; line-height: 1.2; }
+.brand small { color: var(--muted); font-size: 12.5px; }
+
+/* ---------- Kerangka halaman ---------- */
+.shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 18px; }
+.side .brand { padding: 0 6px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: var(--r); color: var(--fg); text-decoration: none; font-weight: 500; }
+.nav a:hover { background: var(--surface-2); }
+.nav a.on { background: var(--primary); color: var(--on-primary); }
+.nav svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.side-foot { margin-top: auto; font-size: 12px; color: var(--muted); padding: 0 6px; }
+.main { min-width: 0; display: flex; flex-direction: column; }
+.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 24px; }
+.top h1 { font-size: 21px; font-weight: 600; }
+.top .sub { color: var(--muted); font-size: 13px; }
+.who { display: flex; gap: 10px; align-items: center; }
+.who form { margin: 0; }
+.who .name { font-weight: 600; font-size: 14px; text-align: right; line-height: 1.2; }
+.who .name small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.content { padding: 22px 24px 40px; display: grid; gap: 18px; align-content: start; min-width: 0; }
+
+/* ---------- Komponen ---------- */
+.btn { border: 1px solid transparent; border-radius: var(--r); padding: 9px 16px; font-weight: 600; cursor: pointer; background: var(--primary); color: var(--on-primary); display: inline-flex; gap: 6px; align-items: center; justify-content: center; white-space: nowrap; text-decoration: none; }
+.btn:hover { background: var(--primary-hover); }
+.btn:active { background: var(--primary-press); }
+.btn:focus-visible, .nav a:focus-visible, input:focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 2px; }
+.btn[disabled] { background: var(--disabled); color: var(--on-disabled); cursor: not-allowed; }
+.btn.sec { background: var(--surface); color: var(--fg); border-color: var(--line); }
+.btn.sec:hover { background: var(--surface-2); }
+.btn.danger { background: var(--bad); color: #fff; }
+.btn.ghost-danger { background: transparent; color: var(--bad); border-color: var(--line); }
+.btn.sm { padding: 5px 10px; font-size: 13px; font-weight: 500; }
+.btn.lg { padding: 13px 18px; font-size: 16px; width: 100%; }
+.field { display: grid; gap: 5px; }
+.field label { font-size: 13px; font-weight: 600; }
+.field .hint { font-size: 12px; color: var(--muted); }
+.field .err { font-size: 12.5px; color: var(--bad); font-weight: 500; }
+input[type=text], input[type=password], input[type=number], input[type=date], input[type=search] { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+input.invalid { border-color: var(--bad); background: var(--bad-bg); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; align-content: start; }
+.panel h2 { font-size: 16px; font-weight: 600; }
+.panel-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; justify-content: space-between; }
+.form-panel { border: 2px solid var(--primary); max-width: 760px; }
+.info-box { background: var(--surface-2); border-radius: var(--r); padding: 12px; display: grid; gap: 4px; }
+.foot { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.grid2.tight { gap: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 4px; }
+.kpi .lbl { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.kpi .val { font-size: 28px; font-weight: 700; line-height: 1.15; }
+.kpi .note { font-size: 12.5px; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.alert { border-radius: var(--r); padding: 10px 12px; font-size: 14px; }
+.alert.bad { background: var(--bad-bg); color: var(--bad); }
+.alert.ok { background: var(--ok-bg); color: var(--ok); }
+.alert.warn { background: var(--warn-bg); color: var(--warn); }
+.empty { color: var(--muted); text-align: center; padding: 22px 10px; font-size: 14px; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--primary); }
+.rank { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; font-size: 14px; }
+.rank .n { color: var(--muted); font-weight: 600; }
+.rank .bar { grid-column: 2 / 4; }
+.filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 0; }
+.filter .field { min-width: 150px; }
+.filter .field.wide { min-width: 260px; }
+
+/* ---------- Kasir (WF-03) ---------- */
+.kasir { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.hasil { display: grid; gap: 8px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) 70px auto; gap: 10px; align-items: center; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--r); }
+.item b { display: block; font-weight: 600; font-size: 14px; }
+.item small { color: var(--muted); font-size: 12.5px; }
+.qty { width: 70px; padding: 5px 6px !important; text-align: center; }
+.total-box { background: var(--surface-2); border-radius: var(--r); padding: 14px; display: grid; gap: 10px; }
+.total-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.total-row .big { font-size: 30px; font-weight: 700; }
+.total-row .kem { font-size: 22px; font-weight: 700; color: var(--ok); }
+
+/* ---------- Struk (WF-04) ---------- */
+.struk-wrap { max-width: 460px; }
+.struk { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; background: #fff; color: #111; border: 1px solid var(--line); padding: 16px 18px; border-radius: 6px; }
+.struk .c { text-align: center; }
+.struk hr { border: 0; border-top: 1px dashed #777; margin: 6px 0; }
+.struk .r { display: flex; justify-content: space-between; gap: 8px; }
+
+/* ---------- Akses Ditolak (WF-09) ---------- */
+.denied { place-items: center; text-align: center; gap: 12px; padding: 60px 20px; }
+.denied .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--bad-bg); color: var(--bad); display: grid; place-items: center; font-size: 30px; font-weight: 700; }
+.denied p { max-width: 440px; }
+
+/* ---------- Responsif (SRS 6 b) ---------- */
+@media (max-width: 860px) {
+  /* minmax(0, 1fr) + min-width: 0 agar menu geser di dalam layar, bukan melebarkan halaman (SRS 6 b) */
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .side, .content { min-width: 0; }
+  .side { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px 8px; gap: 10px; }
+  .side-foot { display: none; }
+  .nav { flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
+  .nav a { flex: none; padding: 8px 12px; font-size: 14px; }
+  .top { padding: 14px 16px; }
+  .content { padding: 16px 16px 32px; }
+  .grid2, .kasir { grid-template-columns: 1fr; }
+  .kpi .val { font-size: 24px; }
+}
+
+/* ---------- Cetak (SRS 6 c): hanya isi yang perlu ---------- */
+@media print {
+  body { background: #fff; }
+  .side, .no-print, .foot, .filter, .alert, .who { display: none !important; }
+  .cetak-struk .top { display: none !important; }
+  .top { border: 0; padding: 0 0 12px; }
+  .shell { display: block; }
+  .content { padding: 0; }
+  .panel, .kpi { border: 0; padding: 0; }
+  .struk { border: 0; padding: 0; }
+}
