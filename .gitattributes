@@ -1,0 +1,8 @@
+# Menyeragamkan akhir baris teks (Windows CRLF / Linux LF) agar diff tidak penuh perubahan palsu
+* text=auto
+
+# Berkas biner: jangan diubah oleh Git
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary

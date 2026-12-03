@@ -1,0 +1,37 @@
+# =====================================================================
+# .gitignore — Aplikasi Kasir dan Manajemen Stok Warung (PHP Native + XAMPP)
+# Berkas di bawah ini tidak ikut di-commit ke repository.
+# =====================================================================
+
+# Berkas sementara sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Konfigurasi editor/IDE masing-masing anggota
+.vscode/
+.idea/
+*.code-workspace
+nbproject/
+
+# Log dan berkas sementara
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Cache Python dari skrip pengujian
+__pycache__/
+*.pyc
+
+# Backup/ekspor database lokal: data transaksi warung yang asli tidak boleh di-commit
+database/backup/
+*.sql.gz
+
+# Berkas konfigurasi rahasia (jika suatu saat dibuat)
+.env
+
+# Arsip hasil kompres
+*.zip
+*.rar

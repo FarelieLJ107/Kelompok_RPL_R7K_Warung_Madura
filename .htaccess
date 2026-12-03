@@ -1,0 +1,4 @@
+# Folder aplikasi di-clone langsung ke htdocs, sehingga folder .git ikut berada di sana.
+# Aturan ini menolak akses browser ke semua berkas/folder yang diawali titik
+# (.git, .github, .gitignore, .htaccess) agar riwayat repository tidak dapat diunduh orang lain.
+RedirectMatch 404 /\.
