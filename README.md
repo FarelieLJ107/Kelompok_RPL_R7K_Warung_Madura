@@ -23,7 +23,7 @@ Proyek kelompok mata kuliah Rekayasa Perangkat Lunak, Teknik Informatika, Univer
 | Login dan Kelola Akun Pegawai | Selesai |
 | Kasir dan Riwayat Transaksi | Selesai |
 | Produk & Stok | Selesai |
-| Dashboard dan Laporan | Dalam pengerjaan |
+| Dashboard dan Laporan | Selesai |
 
 ## Fitur dan Hak Akses
 
