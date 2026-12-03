@@ -1,0 +1,62 @@
+[
+ {
+  "wf": "WF-01",
+  "jumlah": 5,
+  "cocok": 5,
+  "hilang": []
+ },
+ {
+  "wf": "WF-02",
+  "jumlah": 9,
+  "cocok": 9,
+  "hilang": []
+ },
+ {
+  "wf": "WF-03",
+  "jumlah": 8,
+  "cocok": 8,
+  "hilang": []
+ },
+ {
+  "wf": "WF-04",
+  "jumlah": 9,
+  "cocok": 9,
+  "hilang": []
+ },
+ {
+  "wf": "WF-05",
+  "jumlah": 7,
+  "cocok": 7,
+  "hilang": []
+ },
+ {
+  "wf": "WF-06",
+  "jumlah": 16,
+  "cocok": 16,
+  "hilang": []
+ },
+ {
+  "wf": "WF-07",
+  "jumlah": 10,
+  "cocok": 10,
+  "hilang": []
+ },
+ {
+  "wf": "WF-08",
+  "jumlah": 10,
+  "cocok": 10,
+  "hilang": []
+ },
+ {
+  "wf": "WF-09",
+  "jumlah": 2,
+  "cocok": 2,
+  "hilang": []
+ },
+ {
+  "wf": "Kerangka",
+  "jumlah": 1,
+  "cocok": 1,
+  "hilang": []
+ }
+]
