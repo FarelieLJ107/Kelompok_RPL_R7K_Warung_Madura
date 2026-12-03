@@ -20,7 +20,7 @@ Proyek kelompok mata kuliah Rekayasa Perangkat Lunak, Teknik Informatika, Univer
 
 | Modul | Status |
 |---|---|
-| Login dan Kelola Akun Pegawai | Dalam pengerjaan |
+| Login dan Kelola Akun Pegawai | Selesai |
 | Kasir dan Riwayat Transaksi | Dalam pengerjaan |
 | Produk & Stok | Dalam pengerjaan |
 | Dashboard dan Laporan | Dalam pengerjaan |
