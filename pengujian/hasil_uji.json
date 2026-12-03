@@ -1,0 +1,497 @@
+[
+ {
+  "id": "TC-01",
+  "skenario": "Login Pemilik dengan data benar",
+  "kebutuhan": "FR-01, FR-03",
+  "data": "pemilik / pemilik123",
+  "harapan": "Diarahkan ke Dashboard",
+  "aktual": "HTTP 302 → dashboard.php",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-02",
+  "skenario": "Login Pegawai dengan data benar",
+  "kebutuhan": "FR-01, FR-03",
+  "data": "siti / pegawai123",
+  "harapan": "Diarahkan ke Kasir",
+  "aktual": "HTTP 302 → kasir.php",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-03",
+  "skenario": "Login dengan password salah",
+  "kebutuhan": "FR-02",
+  "data": "siti / salah1234",
+  "harapan": "Login ditolak, pesan “Username atau password salah.”",
+  "aktual": "Pesan tampil, tetap di halaman Login",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-04",
+  "skenario": "Login dengan username tidak terdaftar",
+  "kebutuhan": "FR-02",
+  "data": "tidakada / apasaja123",
+  "harapan": "Pesan sama dengan TC-03 (tidak menyebut bagian yang salah)",
+  "aktual": "Pesan sama tampil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-05",
+  "skenario": "Membuka halaman tanpa login",
+  "kebutuhan": "FR-08",
+  "data": "GET dashboard.php tanpa sesi",
+  "harapan": "Diarahkan ke Login",
+  "aktual": "HTTP 302 → login.php",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-06",
+  "skenario": "Pegawai membuka halaman Pemilik lewat alamat URL",
+  "kebutuhan": "FR-07, NFR-09, NFR-19, NFR-20",
+  "data": "Akun siti membuka dashboard.php, produk_stok.php, laporan.php, akun_pegawai.php",
+  "harapan": "Halaman Akses Ditolak (HTTP 403) untuk keempat halaman",
+  "aktual": "dashboard.php: 403; produk_stok.php: 403; laporan.php: 403; akun_pegawai.php: 403",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-07",
+  "skenario": "Menu navigasi sesuai peran",
+  "kebutuhan": "FR-06",
+  "data": "Pegawai siti dan Pemilik membuka Kasir",
+  "harapan": "Pegawai: Kasir, Riwayat Transaksi; Pemilik: enam menu M1–M6",
+  "aktual": "Pegawai: kasir.php, riwayat_transaksi.php; Pemilik: 6 menu",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-08",
+  "skenario": "Logout",
+  "kebutuhan": "FR-04",
+  "data": "rizky login lalu menekan Logout, lalu membuka kasir.php",
+  "harapan": "Sesi berakhir; membuka Kasir diarahkan ke Login",
+  "aktual": "HTTP 302 → login.php",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-09",
+  "skenario": "Sesi berakhir setelah 30 menit tidak aktif",
+  "kebutuhan": "NFR-10",
+  "data": "Waktu aktivitas terakhir sesi rizky dimundurkan 31 menit, lalu membuka Kasir",
+  "harapan": "Diarahkan ke Login dengan pesan sesi berakhir",
+  "aktual": "Halaman Login + pesan sesi berakhir",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-10",
+  "skenario": "Dashboard saat belum ada transaksi",
+  "kebutuhan": "FR-09 (alternatif UC-03)",
+  "data": "Database baru tanpa transaksi",
+  "harapan": "Total Rp0, jumlah 0, keterangan “Belum ada data penjualan”",
+  "aktual": "Sesuai",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-11",
+  "skenario": "Mencari produk berdasarkan nama di Kasir",
+  "kebutuhan": "FR-12",
+  "data": "Kata kunci “gula”",
+  "harapan": "BRG004 Gula Pasir 1 kg tampil beserta harga dan stok",
+  "aktual": "1 hasil: BRG004 Gula Pasir 1 kg Rp17500 stok 25",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-12",
+  "skenario": "Mencari produk berdasarkan kode di Kasir",
+  "kebutuhan": "FR-12",
+  "data": "Kata kunci “BRG002”",
+  "harapan": "Minyak Goreng 1 L tampil",
+  "aktual": "Minyak Goreng 1 L",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-13",
+  "skenario": "Menyimpan transaksi valid dan menampilkan struk",
+  "kebutuhan": "FR-15, FR-17, FR-19, FR-20, FR-21",
+  "data": "1 Gula Pasir (17.500) + 2 Air Mineral (4.000) + 1 Sabun (9.500), uang dibayar Rp50.000",
+  "harapan": "Total Rp35.000, kembalian Rp15.000, struk tampil, stok berkurang 1/2/1",
+  "aktual": "TRX-20261203-0001; total Rp35.000; kembalian Rp15.000; stok {'BRG004': 25, 'BRG006': 48, 'BRG008': 15} → {'BRG004': 24, 'BRG006': 46, 'BRG008': 14}",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-14",
+  "skenario": "Format nomor transaksi",
+  "kebutuhan": "FR-19",
+  "data": "Transaksi pertama hari ini",
+  "harapan": "TRX-20261203-0001",
+  "aktual": "TRX-20261203-0001",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-15",
+  "skenario": "Jumlah melebihi stok dikirim langsung ke server",
+  "kebutuhan": "FR-16, NFR-05, NFR-25",
+  "data": "POST Mi Instan Goreng jumlah 6 (stok 5), melewati pemeriksaan JavaScript",
+  "harapan": "Ditolak dengan pesan sisa stok; stok tidak berubah",
+  "aktual": "Pesan: True; stok 5 → 5",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-16",
+  "skenario": "Uang dibayar kurang dari total",
+  "kebutuhan": "FR-18, NFR-24",
+  "data": "1 Beras (78.000), dibayar Rp50.000",
+  "harapan": "Ditolak, pesan “Uang yang dibayar kurang dari total belanja.”",
+  "aktual": "Pesan tampil: True; jumlah transaksi 1 → 1",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-17",
+  "skenario": "Menyimpan dengan daftar belanja kosong",
+  "kebutuhan": "FR-18",
+  "data": "Tanpa item, dibayar Rp10.000",
+  "harapan": "Ditolak, pesan daftar belanja kosong",
+  "aktual": "Pesan tampil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-18",
+  "skenario": "Jumlah barang tidak valid",
+  "kebutuhan": "FR-13, NFR-13",
+  "data": "Jumlah 0, -2, 1.5, “abc”",
+  "harapan": "Semua ditolak",
+  "aktual": "4 dari 4 ditolak",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-19",
+  "skenario": "Dua kasir menjual stok terakhir secara bersamaan",
+  "kebutuhan": "NFR-03, NFR-04, NFR-05",
+  "data": "Stok Teh Celup = 3; siti dan rizky menyimpan transaksi 2 unit pada saat yang sama",
+  "harapan": "Hanya satu transaksi tersimpan; stok akhir 1 (tidak negatif)",
+  "aktual": "berhasil: 1; stok akhir 1",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-20",
+  "skenario": "Pegawai membuka struk transaksi Pegawai lain",
+  "kebutuhan": "FR-25",
+  "data": "siti membuka struk.php?id=4 milik rizky",
+  "harapan": "Struk tidak ditampilkan",
+  "aktual": "Pesan “tidak dapat dibuka dengan akun ini”",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-21",
+  "skenario": "Riwayat Transaksi Pemilik",
+  "kebutuhan": "FR-22, FR-25",
+  "data": "Pemilik membuka M3",
+  "harapan": "Seluruh transaksi, terbaru di atas, ada kolom Pencatat",
+  "aktual": "4 dari 4 transaksi; urutan TRX-20261203-0004 … TRX-20261203-0001",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-22",
+  "skenario": "Riwayat Transaksi Pegawai",
+  "kebutuhan": "FR-25, NFR-20",
+  "data": "siti membuka M3",
+  "harapan": "Hanya transaksi yang dicatat siti, tanpa kolom Pencatat",
+  "aktual": "1 transaksi tampil; milik siti di database 1",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-23",
+  "skenario": "Filter riwayat berdasarkan tanggal",
+  "kebutuhan": "FR-23",
+  "data": "2026-12-03 s.d. 2026-12-03; lalu 01-11-2026 s.d. 02-11-2026",
+  "harapan": "Periode hari ini menampilkan transaksi hari ini; periode tanpa transaksi menampilkan pesan",
+  "aktual": "4 transaksi; periode kosong: True",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-24",
+  "skenario": "Filter riwayat dengan tanggal awal > akhir",
+  "kebutuhan": "FR-23 (validasi periode)",
+  "data": "05-12-2026 s.d. 01-12-2026",
+  "harapan": "Ditolak dengan pesan",
+  "aktual": "Pesan tampil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-25",
+  "skenario": "Detail transaksi dan struk dari riwayat",
+  "kebutuhan": "FR-24",
+  "data": "Pemilik membuka Detail transaksi id 4",
+  "harapan": "Struk tampil ulang beserta item",
+  "aktual": "Struk tampil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-26",
+  "skenario": "Daftar produk dan status stok",
+  "kebutuhan": "FR-26, FR-33, NFR-26",
+  "data": "Pemilik membuka M4 setelah penjualan; Minyak Goreng terjual 1 sehingga stok = stok minimum (5)",
+  "harapan": "Beras: Tersedia; Minyak Goreng (stok = minimum): Menipis; Mi Instan (stok 0): Habis",
+  "aktual": "BRG001: stok 10, min 3 → Tersedia; BRG002: stok 5, min 5 → Menipis; BRG003: stok 0, min 10 → Habis",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-27",
+  "skenario": "Menambah produk valid",
+  "kebutuhan": "FR-27",
+  "data": "BRG011 Tepung Terigu 1 kg, bungkus, Rp13.000, stok 10, min 3",
+  "harapan": "Tersimpan, pesan berhasil, tampil di tabel",
+  "aktual": "Pesan: True; di DB: Tepung Terigu 1 kg",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-28",
+  "skenario": "Menambah produk dengan data tidak valid",
+  "kebutuhan": "FR-28",
+  "data": "Kode BRG004 (sudah ada), nama kosong, harga 0, stok -1, stok minimum “x”",
+  "harapan": "Tidak tersimpan; pesan kesalahan per kolom",
+  "aktual": "5 dari 5 pesan tampil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-29",
+  "skenario": "Mengubah produk dan koreksi stok",
+  "kebutuhan": "FR-29, NFR-23",
+  "data": "Gula Pasir 1 kg (sudah pernah terjual): harga 17.500 → 18.000, stok dikoreksi → 20",
+  "harapan": "Data berubah; harga pada transaksi lama tetap",
+  "aktual": "produk: 18000 / 20; harga di transaksi lama: 17500 → 17500",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-30",
+  "skenario": "Menambah stok barang masuk",
+  "kebutuhan": "FR-30",
+  "data": "Minyak Goreng +12, lalu +0",
+  "harapan": "Stok bertambah 12; jumlah 0 ditolak",
+  "aktual": "stok 5 → 17; jumlah 0 ditolak: True",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-31",
+  "skenario": "Mencari produk di menu Produk & Stok",
+  "kebutuhan": "FR-32",
+  "data": "Kata kunci “minyak”",
+  "harapan": "Hanya Minyak Goreng 1 L tampil",
+  "aktual": "1 baris",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-32",
+  "skenario": "Menghapus produk dengan konfirmasi",
+  "kebutuhan": "FR-31, NFR-06",
+  "data": "Hapus BRG009 Teh Celup isi 25",
+  "harapan": "Konfirmasi tampil; produk hilang dari daftar dan pencarian Kasir; transaksi lama tetap menampilkan nama produk",
+  "aktual": "konfirmasi: True; di Kasir: 0 hasil; struk lama: True; dihapus_pada terisi: 1",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-33",
+  "skenario": "Laporan hari berjalan",
+  "kebutuhan": "FR-34, FR-36, FR-37, FR-38, FR-39",
+  "data": "Pemilik membuka M5 tanpa memilih tanggal",
+  "harapan": "Periode hari ini; total Rp131.000, 5 transaksi, 19 unit (dihitung langsung dari database); produk terlaris di urutan 1",
+  "aktual": "tampil: Rp131.000, 5, 19; urutan 1: Mi Instan Goreng; stok menipis tampil: True",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-34",
+  "skenario": "Laporan dengan tanggal awal > tanggal akhir",
+  "kebutuhan": "FR-35",
+  "data": "05-12-2026 s.d. 01-12-2026",
+  "harapan": "Ditolak dengan pesan “Tanggal awal tidak boleh melebihi tanggal akhir”",
+  "aktual": "Pesan tampil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-35",
+  "skenario": "Laporan periode tanpa transaksi",
+  "kebutuhan": "FR-36 (alternatif UC-17)",
+  "data": "01-11-2026 s.d. 02-11-2026",
+  "harapan": "Nilai Rp0, 0, 0 dan keterangan belum ada data",
+  "aktual": "Rp0, 0, 0",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-36",
+  "skenario": "Dashboard setelah ada transaksi",
+  "kebutuhan": "FR-09, FR-10, FR-11",
+  "data": "Pemilik membuka M1",
+  "harapan": "Total Rp131.000, 5 transaksi, ≤ 5 produk terlaris, 1 produk stok menipis/habis",
+  "aktual": "tampil: Rp131.000, 5, 1; terlaris: 5 produk (urutan 1: Mi Instan Goreng)",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-37",
+  "skenario": "Daftar akun Pegawai",
+  "kebutuhan": "FR-40, FR-45",
+  "data": "Pemilik membuka M6",
+  "harapan": "Siti Aminah dan Rizky Maulana tampil; akun Pemilik tidak tampil",
+  "aktual": "Siti: True, Rizky: True, Pemilik: False",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-38",
+  "skenario": "Menambah akun Pegawai",
+  "kebutuhan": "FR-41, NFR-08",
+  "data": "Dewi Lestari / dewi / dewi12345",
+  "harapan": "Tersimpan dengan peran Pegawai; password tersimpan sebagai hash; dapat login ke Kasir",
+  "aktual": "peran: Pegawai; hash: $2y$10$…; login → kasir.php",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-39",
+  "skenario": "Menambah akun dengan data tidak valid",
+  "kebutuhan": "FR-42",
+  "data": "Nama kosong, username “siti” (sudah ada), password “123”",
+  "harapan": "Tidak tersimpan; tiga pesan kesalahan",
+  "aktual": "3 dari 3 pesan tampil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-40",
+  "skenario": "Mereset password Pegawai",
+  "kebutuhan": "FR-43",
+  "data": "dewi → baru12345; lalu “pendek”",
+  "harapan": "Password lama tidak berlaku, password baru berlaku; password < 8 karakter ditolak",
+  "aktual": "lama: ditolak; baru: kasir.php; pendek ditolak: True",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-41",
+  "skenario": "Menghapus akun Pegawai yang memiliki transaksi",
+  "kebutuhan": "FR-05, FR-44, NFR-06",
+  "data": "Hapus akun rizky setelah konfirmasi",
+  "harapan": "Akun tidak dapat login; transaksinya tetap tampil dengan nama pencatat",
+  "aktual": "login rizky: ditolak; nama di riwayat: True",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-42",
+  "skenario": "Mencoba mereset/menghapus akun Pemilik lewat URL",
+  "kebutuhan": "FR-45, NFR-21",
+  "data": "akun_pegawai.php?aksi=reset&id=1 dan POST aksi=hapus&id=1",
+  "harapan": "Ditolak; akun Pemilik tidak berubah",
+  "aktual": "pesan tidak ditemukan: True; dihapus_pada Pemilik: NULL",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-43",
+  "skenario": "Percobaan SQL injection pada Login",
+  "kebutuhan": "NFR-11",
+  "data": "username “' OR '1'='1' -- ” dan “pemilik' -- ”",
+  "harapan": "Login ditolak",
+  "aktual": "ditolak; ditolak",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-44",
+  "skenario": "Percobaan XSS lewat nama produk",
+  "kebutuhan": "NFR-12",
+  "data": "Nama produk “<script>alert(1)</script>”",
+  "harapan": "Teks tampil apa adanya (di-escape), skrip tidak dijalankan",
+  "aktual": "Di-escape",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-45",
+  "skenario": "Form dikirim tanpa token CSRF",
+  "kebutuhan": "NFR-09 (keamanan form)",
+  "data": "POST tambah produk tanpa field csrf",
+  "harapan": "Ditolak; data tidak tersimpan",
+  "aktual": "jumlah produk 12 → 12",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-46",
+  "skenario": "Penyimpanan password",
+  "kebutuhan": "NFR-08",
+  "data": "Isi kolom password tabel pengguna",
+  "harapan": "Semua berupa hash bcrypt, bukan teks asli",
+  "aktual": "4 akun, semua diawali $2y$: True",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-47",
+  "skenario": "Input tidak wajar tidak membocorkan detail teknis",
+  "kebutuhan": "NFR-13, NFR-14",
+  "data": "struk.php?id=abc' dan laporan.php?tgl_awal=xx",
+  "harapan": "Pesan umum, tanpa pesan error PHP/MySQL",
+  "aktual": "Tidak ada detail teknis",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-48",
+  "skenario": "Transaksi tidak dapat diubah atau dihapus",
+  "kebutuhan": "NFR-22",
+  "data": "Pemeriksaan halaman M3 dan kode TransaksiController/Transaksi",
+  "harapan": "Tidak ada tombol maupun method ubah/hapus transaksi",
+  "aktual": "Hanya tombol Detail; tidak ada method ubah/hapus",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-49",
+  "skenario": "Perhitungan otomatis di halaman Kasir (browser)",
+  "kebutuhan": "FR-14, FR-15, FR-16, FR-17, FR-18, NFR-02",
+  "data": "Di browser: tambah 1 Gula, 2 Air Mineral, 1 Sabun; uang 30.000 lalu 50.000; coba 9 Minyak Goreng (stok 6)",
+  "harapan": "Total Rp35.000 dan kembalian Rp15.000 tampil tanpa memuat ulang; tombol Simpan nonaktif saat uang kurang; jumlah > stok ditolak",
+  "aktual": "total setelah 3 item: Rp35.000; tombol simpan saat uang kosong: True; kembalian saat uang kurang: —; tombol simpan saat uang kurang: True; kembalian Rp50.000: Rp15.000; tombol simpan saat valid: False; pesan jumlah melebihi stok: True; struk tampil setelah simpan: True",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-50",
+  "skenario": "Membuka file internal langsung dari browser",
+  "kebutuhan": "NFR-14, NFR-17 (pengamanan folder)",
+  "data": "GET config/database.php, controller/Controller.php, entity/Produk.php, views/header.php, database/db_kasir_warung.sql",
+  "harapan": "Apache menolak (HTTP 403); file koneksi dan SQL tidak dapat diunduh",
+  "aktual": "config/database.php: 403; controller/Controller.php: 403; entity/Produk.php: 403; views/header.php: 403; database/db_kasir_warung.sql: 403",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-51",
+  "skenario": "Waktu respons halaman dan penyimpanan transaksi",
+  "kebutuhan": "NFR-01",
+  "data": "Setiap halaman M1–M6, pencarian produk, dan simpan transaksi masing-masing 10 kali pada localhost",
+  "harapan": "Setiap permintaan selesai ≤ 3 detik",
+  "aktual": "rata-rata 3 ms; terlama 9 ms (simpan transaksi)",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-52",
+  "skenario": "Tiga pengguna login dan menyimpan transaksi bersamaan",
+  "kebutuhan": "NFR-03, NFR-04",
+  "data": "Pemilik, Siti, dan Rizky login di sesi terpisah; masing-masing menyimpan 5 transaksi 1 Air Mineral secara paralel",
+  "harapan": "15 transaksi tersimpan, stok berkurang tepat 15, tidak ada kesalahan",
+  "aktual": "transaksi +15 (pemilik=5, rizky=5, siti=5); stok Air Mineral 43 → 28; gagal: 0",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-53",
+  "skenario": "Transaksi tetap tersedia setelah server dimatikan dan dinyalakan ulang",
+  "kebutuhan": "NFR-16",
+  "data": "Catat no. transaksi terakhir (TRX-20261203-0030); matikan Apache dan MariaDB; nyalakan ulang; buka Riwayat",
+  "harapan": "Transaksi terakhir masih tampil di Riwayat Transaksi",
+  "aktual": "server mati: ya; TRX-20261203-0030 tampil setelah dinyalakan ulang",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-54",
+  "skenario": "Cadangkan lalu pulihkan database",
+  "kebutuhan": "NFR-07",
+  "data": "Ekspor db_kasir_warung ke file .sql (mariadb-dump, format yang sama dengan Export SQL phpMyAdmin); hapus database; impor kembali",
+  "harapan": "Jumlah data tiap tabel sama seperti sebelum dicadangkan dan aplikasi dapat dipakai lagi",
+  "aktual": "database terhapus: ya; sebelum {'pengguna': '3', 'produk': '10', 'transaksi': '30', 'detail_transaksi': '36'}; sesudah {'pengguna': '3', 'produk': '10', 'transaksi': '30', 'detail_transaksi': '36'}; login Pemilik berhasil",
+  "status": "Lulus"
+ },
+ {
+  "id": "TC-55",
+  "skenario": "Seluruh halaman dibuka di layar ponsel",
+  "kebutuhan": "SRS 6 b) (responsive design), NFR-15",
+  "data": "Chrome lebar 390 px (ukuran ponsel); Pemilik membuka M1–M6 dan form produk, Pegawai membuka M2 dan M3",
+  "harapan": "Tidak ada halaman yang melebar keluar layar (lebar isi ≤ 390 px)",
+  "aktual": "9 halaman diperiksa; lebar isi terbesar 390 px",
+  "status": "Lulus"
+ }
+]
