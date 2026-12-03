@@ -1,0 +1,52 @@
+@startuml UC_05_Produk_Stok
+' Use Case Diagram Produk & Stok (M4)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Cakupan : Menu M4 Produk & Stok
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+title Use Case Diagram Produk & Stok (M4)
+
+' ===== Aktor =====
+actor "Pemilik" as Pemilik
+
+' ===== Batas sistem dan use case =====
+rectangle "Aplikasi Kasir dan Manajemen Stok Warung" {
+  usecase "Mengelola Produk\n& Stok" as UC12
+  usecase "Menambah Produk" as UC13
+  usecase "Mengubah Produk" as UC14
+  usecase "Menghapus Produk" as UC15
+  usecase "Menambah Stok" as UC16
+  usecase "Mencari Produk" as UC05
+  usecase "Login" as UC01
+}
+
+' ===== Asosiasi aktor - use case =====
+Pemilik -- UC01
+Pemilik -- UC12
+
+' ===== Include: use case yang wajib dijalankan (panah ke use case yang dibutuhkan) =====
+UC12 ..> UC01 : <<include>>
+
+' ===== Extend: use case opsional (panah ke use case utama) =====
+UC05 ..> UC12 : <<extend>>
+
+' ===== Generalisasi: use case khusus ke use case umum =====
+UC13 --|> UC12
+UC14 --|> UC12
+UC15 --|> UC12
+UC16 --|> UC12
+
+@enduml

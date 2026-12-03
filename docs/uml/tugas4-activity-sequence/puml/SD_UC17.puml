@@ -1,0 +1,34 @@
+@startuml SD_UC17
+' SD-17 Sequence Diagram Melihat Laporan
+' Dibuat dari : AD-17 (activity diagram) dan UC-17 (use case)
+' Aktor       : Pemilik
+' Menu        : M5 Laporan
+' Kebutuhan   : FR-34, FR-36–FR-39 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-17 Sequence Diagram Melihat Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "LaporanUI" as UI
+control "LaporanController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+entity "Produk" as E
+A -> UI : 1. pilihMenuLaporan()
+UI -> C : 2. getLaporan(hariIni, hariIni)
+C -> C : 3. cekHakAkses(Pemilik)
+C -> T : 4. getRingkasan(periode)
+T --> C : 5. ringkasanPeriode
+alt ada transaksi
+  C -> D : 6. getPenjualanPerProduk(periode)
+  D --> C : 7. rincianDanTerlaris
+else tidak ada transaksi
+  C -> C : 6. siapkanNilaiNol()
+end
+C -> E : 8. getStokMenipis()
+E --> C : 9. daftarStokMenipis
+C --> UI : 10. dataLaporan
+UI --> A : 11. tampilkanLaporan()
+@enduml

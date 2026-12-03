@@ -1,0 +1,29 @@
+@startuml AD_UC12
+' AD-12 Activity Diagram Mengelola Produk & Stok
+' Use case : UC-12 Mengelola Produk & Stok (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-26, FR-33, NFR-19, NFR-26 (SRS Tugas 2)
+title AD-12 Activity Diagram Mengelola Produk & Stok
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Produk & Stok;
+|Sistem|
+:Mengambil data produk;
+if (Data produk ada?) then (Ya)
+  :Menentukan status stok: Habis, Menipis, atau Tersedia;
+  :Menampilkan tabel produk, tombol aksi, dan kolom pencarian;
+else (Tidak)
+  :Menampilkan pesan “Belum ada data produk”;
+endif
+|Pemilik|
+:Memilih aksi: tambah, ubah, hapus, tambah stok, atau cari;
+stop
+@enduml

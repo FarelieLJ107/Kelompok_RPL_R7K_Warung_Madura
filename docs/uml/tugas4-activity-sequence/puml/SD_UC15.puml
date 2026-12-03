@@ -1,0 +1,31 @@
+@startuml SD_UC15
+' SD-15 Sequence Diagram Menghapus Produk
+' Dibuat dari : AD-15 (activity diagram) dan UC-15 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-31, NFR-06 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-15 Sequence Diagram Menghapus Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. klikHapus(idProduk)
+UI --> A : 2. tampilkanKonfirmasiHapus()
+alt konfirmasi
+  A -> UI : 3. konfirmasiHapus()
+  UI -> C : 4. hapusProduk(idProduk)
+  C -> C : 5. cekHakAkses(Pemilik)
+  C -> E : 6. hapus(idProduk)
+  E --> C : 7. berhasil
+  C --> UI : 8. pesanBerhasil
+  UI --> A : 9. tampilkanPesanBerhasil()
+else batal
+  A -> UI : 3. batalHapus()
+  UI --> A : 4. tampilkanTabelProduk()
+end
+@enduml

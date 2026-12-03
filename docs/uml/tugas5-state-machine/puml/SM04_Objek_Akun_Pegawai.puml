@@ -1,0 +1,56 @@
+@startuml SM04_Objek_Akun_Pegawai
+' =====================================================================
+' SM-04  State Machine Diagram Objek Akun Pegawai (Menu M6 Kelola Akun Pegawai)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Sumber : UC-01, UC-19 s.d. UC-22 (Tugas 3), AD/SD-01, SD-19 s.d. SD-22 (Tugas 4),
+'          FR-01, FR-40 s.d. FR-45, NFR-06, NFR-08 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-04\nOBJEK AKUN PEGAWAI
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Akun Pegawai (Pengguna berperan Pegawai)" as OBJ {
+
+  state "Draf Akun" as D0 #FFF4D6
+  D0 : Pemilik mengisi nama, username,
+  D0 : dan password
+
+  state "Aktif" as AK #E3EEFB
+  AK : Akun berperan Pegawai;
+  AK : dapat digunakan untuk login
+  AK : <i>login [password benar] / buat sesi</i>
+
+  state "Akun Dihapus" as X #FBE3E1
+  X : Tidak dapat login; nama pencatat
+  X : tetap tampil pada riwayat transaksi
+
+  state F1 <<end>>
+  state F2 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-20)
+  [*] --> D0 : klik Tambah Akun
+  ' [T2] (UC-20 A.1, FR-42)
+  D0 --> D0 : klik Simpan [data tidak valid]\n/ tampilkan pesan kesalahan
+  ' [T3] (UC-20 A.2)
+  D0 --> F1 : klik Batal
+  ' [T4] (UC-20, FR-41, FR-42, NFR-08)
+  D0 -right-> AK : klik Simpan [data valid]\n/ simpan akun, hash password
+  ' [T5] (UC-21, FR-43, NFR-08)
+  AK --> AK : reset password [≥ 8 karakter]\n/ simpan hash baru
+  ' [T6] (UC-21 A.1)
+  AK --> AK : reset password [< 8 karakter]\n/ tampilkan pesan kesalahan
+  ' [T7] internal transition (UC-01, FR-01, FR-02): ditulis di dalam state AK
+  ' [T8] (UC-22, FR-44)
+  AK -right-> X : klik Hapus [dikonfirmasi]\n/ hapus akun
+  ' [T9] (UC-22, NFR-06)
+  X --> F2
+}
+@enduml

@@ -1,0 +1,38 @@
+@startuml UC_01_Login_Logout
+' Use Case Diagram Login dan Logout
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Cakupan : Halaman Login dan tombol Logout
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+title Use Case Diagram Login dan Logout
+
+' ===== Aktor =====
+actor "Pemilik" as Pemilik
+actor "Pegawai" as Pegawai
+
+' ===== Batas sistem dan use case =====
+rectangle "Aplikasi Kasir dan Manajemen Stok Warung" {
+  usecase "Login" as UC01
+  usecase "Logout" as UC02
+}
+
+' ===== Asosiasi aktor - use case =====
+Pemilik -- UC01
+Pemilik -- UC02
+UC01 -- Pegawai
+UC02 -- Pegawai
+
+@enduml

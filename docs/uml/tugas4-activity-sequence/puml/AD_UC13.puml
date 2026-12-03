@@ -1,0 +1,37 @@
+@startuml AD_UC13
+' AD-13 Activity Diagram Menambah Produk
+' Use case : UC-13 Menambah Produk (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-27, FR-28 (SRS Tugas 2)
+title AD-13 Activity Diagram Menambah Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Tambah Produk;
+|Sistem|
+:Menampilkan form tambah produk;
+|Pemilik|
+:Mengisi kode, nama, satuan, harga jual, stok awal, dan stok minimum;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi data produk;
+  if (Data valid dan kode belum terdaftar?) then (Ya)
+    :Menyimpan produk ke database;
+    :Menampilkan pesan berhasil dan memperbarui tabel produk;
+  else (Tidak)
+    :Menampilkan pesan kesalahan sesuai kolom;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel produk tanpa menyimpan;
+  stop
+endif
+stop
+@enduml

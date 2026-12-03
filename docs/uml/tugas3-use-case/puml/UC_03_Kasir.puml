@@ -1,0 +1,51 @@
+@startuml UC_03_Kasir
+' Use Case Diagram Kasir (M2)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Cakupan : Menu M2 Kasir
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+title Use Case Diagram Kasir (M2)
+
+' ===== Aktor =====
+actor "Pemilik" as Pemilik
+actor "Pegawai" as Pegawai
+
+' ===== Batas sistem dan use case =====
+rectangle "Aplikasi Kasir dan Manajemen Stok Warung" {
+  usecase "Melakukan Transaksi\nPenjualan" as UC04
+  usecase "Mencari Produk" as UC05
+  usecase "Menghitung Total\ndan Kembalian" as UC06
+  usecase "Menampilkan Struk" as UC07
+  usecase "Mencetak Struk" as UC08
+  usecase "Login" as UC01
+}
+
+' ===== Asosiasi aktor - use case =====
+Pemilik -- UC01
+Pemilik -- UC04
+UC01 -- Pegawai
+UC04 -- Pegawai
+
+' ===== Include: use case yang wajib dijalankan (panah ke use case yang dibutuhkan) =====
+UC04 ..> UC01 : <<include>>
+UC04 ..> UC05 : <<include>>
+UC04 ..> UC06 : <<include>>
+UC04 ..> UC07 : <<include>>
+
+' ===== Extend: use case opsional (panah ke use case utama) =====
+UC08 ..> UC07 : <<extend>>
+
+@enduml

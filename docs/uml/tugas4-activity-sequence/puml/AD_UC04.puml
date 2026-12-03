@@ -1,0 +1,57 @@
+@startuml AD_UC04
+' AD-04 Activity Diagram Melakukan Transaksi Penjualan
+' Use case : UC-04 Melakukan Transaksi Penjualan (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir
+' Kebutuhan: FR-13, FR-14, FR-16, FR-18–FR-20 (SRS Tugas 2)
+title AD-04 Activity Diagram Melakukan Transaksi Penjualan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih menu Kasir;
+|Sistem|
+:Menampilkan halaman Kasir dengan daftar belanja kosong;
+|Pemilik, Pegawai|
+repeat
+  :Mencari produk berdasarkan kode atau nama (UC-05);
+|Sistem|
+  :Menampilkan produk yang sesuai beserta harga dan stok;
+|Pemilik, Pegawai|
+  :Memilih produk dan memasukkan jumlah;
+|Sistem|
+  if (Jumlah ≤ stok?) then (Ya)
+    :Menambahkan produk ke daftar belanja;
+    :Menghitung subtotal dan total belanja (UC-06);
+  else (Tidak)
+    :Menampilkan pesan sisa stok produk;
+  endif
+|Pemilik, Pegawai|
+repeat while (Masih ada barang?) is (Ya) not (Tidak)
+:Memasukkan uang yang dibayar;
+|Sistem|
+:Menghitung kembalian (UC-06);
+|Pemilik, Pegawai|
+:Menekan tombol Simpan Transaksi;
+|Sistem|
+if (Daftar belanja terisi dan uang ≥ total?) then (Ya)
+  :Memeriksa ulang stok setiap produk;
+  if (Stok mencukupi?) then (Ya)
+    :Menyimpan transaksi dan detail transaksi;
+    :Mengurangi stok produk;
+    :Menampilkan struk transaksi (UC-07);
+  else (Tidak)
+    :Membatalkan penyimpanan dan menampilkan sisa stok;
+    stop
+  endif
+else (Tidak)
+  :Menampilkan pesan kesalahan penyebab penolakan;
+  stop
+endif
+stop
+@enduml

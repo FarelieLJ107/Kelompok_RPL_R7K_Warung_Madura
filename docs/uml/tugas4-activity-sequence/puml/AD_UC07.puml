@@ -1,0 +1,28 @@
+@startuml AD_UC07
+' AD-07 Activity Diagram Menampilkan Struk
+' Use case : UC-07 Menampilkan Struk (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan: FR-21, FR-24, FR-25 (SRS Tugas 2)
+title AD-07 Activity Diagram Menampilkan Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Membuka struk transaksi;
+|Sistem|
+:Memeriksa hak akses terhadap transaksi;
+if (Pemilik atau pencatat transaksi?) then (Ya)
+  :Mengambil data transaksi dan detail item;
+  :Menampilkan struk beserta tombol Cetak;
+else (Tidak)
+  :Menampilkan pesan akses ditolak;
+  stop
+endif
+stop
+@enduml

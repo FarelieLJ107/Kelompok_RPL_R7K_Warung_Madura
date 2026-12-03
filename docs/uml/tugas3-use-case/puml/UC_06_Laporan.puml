@@ -1,0 +1,42 @@
+@startuml UC_06_Laporan
+' Use Case Diagram Laporan (M5)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Cakupan : Menu M5 Laporan
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+title Use Case Diagram Laporan (M5)
+
+' ===== Aktor =====
+actor "Pemilik" as Pemilik
+
+' ===== Batas sistem dan use case =====
+rectangle "Aplikasi Kasir dan Manajemen Stok Warung" {
+  usecase "Melihat Laporan" as UC17
+  usecase "Memilih Periode\nLaporan" as UC18
+  usecase "Login" as UC01
+}
+
+' ===== Asosiasi aktor - use case =====
+Pemilik -- UC01
+Pemilik -- UC17
+
+' ===== Include: use case yang wajib dijalankan (panah ke use case yang dibutuhkan) =====
+UC17 ..> UC01 : <<include>>
+
+' ===== Extend: use case opsional (panah ke use case utama) =====
+UC18 ..> UC17 : <<extend>>
+
+@enduml

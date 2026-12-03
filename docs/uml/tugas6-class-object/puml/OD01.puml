@@ -1,0 +1,160 @@
+@startuml OD01_Object_Diagram
+' ==================================================================
+' OD-01 Object Diagram (snapshot data contoh/fiktif)
+' Proyek : Aplikasi Kasir dan Manajemen Stok Warung (Warung Madura Berkah Bersama)
+' Sumber : CD-01 (Tugas 6) dan tabel isi data bagian 5.2 dokumen Tugas 6
+' Tools  : PlantUML (plantuml.com/plantuml atau ekstensi PlantUML VS Code)
+' ==================================================================
+
+title Object Diagram OD-01 – Aplikasi Kasir Warung\nSnapshot Jumat, 27-11-2026 pukul 10.16 WIB, sesaat setelah transaksi kedua tersimpan (data fiktif)
+
+' ---------- Pengaturan tampilan ----------
+skinparam shadowing false
+skinparam defaultFontName Arial
+' objek disusun dari kiri ke kanan
+left to right direction
+
+' ---------- Objek kelas Pengguna ----------
+object "<u>pemilik1 : Pengguna</u>" as pemilik1 #FFF4D6 {
+  id_pengguna = 1
+  nama = "Abdul Rohman"
+  username = "pemilik"
+  password = "••••••••" (hash)
+  peran = "Pemilik"
+  dihapus_pada = NULL
+}
+object "<u>pegawai1 : Pengguna</u>" as pegawai1 #FFF4D6 {
+  id_pengguna = 2
+  nama = "Siti Aminah"
+  username = "siti"
+  password = "••••••••" (hash)
+  peran = "Pegawai"
+  dihapus_pada = NULL
+}
+object "<u>pegawai2 : Pengguna</u>" as pegawai2 #FFF4D6 {
+  id_pengguna = 3
+  nama = "Rizky Maulana"
+  username = "rizky"
+  password = "••••••••" (hash)
+  peran = "Pegawai"
+  dihapus_pada = NULL
+}
+
+' ---------- Objek kelas Transaksi ----------
+object "<u>trx1 : Transaksi</u>" as trx1 #E6F4E1 {
+  id_transaksi = 1
+  no_transaksi = "TRX-20261127-0001"
+  id_pengguna = 2
+  waktu_transaksi = "2026-11-27 07:42:10"
+  total_belanja = 78000
+  uang_dibayar = 100000
+  kembalian = 22000
+}
+object "<u>trx2 : Transaksi</u>" as trx2 #E6F4E1 {
+  id_transaksi = 2
+  no_transaksi = "TRX-20261127-0002"
+  id_pengguna = 2
+  waktu_transaksi = "2026-11-27 10:15:36"
+  total_belanja = 133500
+  uang_dibayar = 150000
+  kembalian = 16500
+}
+
+' ---------- Objek kelas DetailTransaksi ----------
+object "<u>detail1 : DetailTransaksi</u>" as detail1 #E6F4E1 {
+  id_detail = 1
+  id_transaksi = 1
+  id_produk = 1
+  harga_jual = 78000
+  jumlah = 1
+  subtotal = 78000
+}
+object "<u>detail2 : DetailTransaksi</u>" as detail2 #E6F4E1 {
+  id_detail = 2
+  id_transaksi = 2
+  id_produk = 1
+  harga_jual = 78000
+  jumlah = 1
+  subtotal = 78000
+}
+object "<u>detail3 : DetailTransaksi</u>" as detail3 #E6F4E1 {
+  id_detail = 3
+  id_transaksi = 2
+  id_produk = 2
+  harga_jual = 19000
+  jumlah = 2
+  subtotal = 38000
+}
+object "<u>detail4 : DetailTransaksi</u>" as detail4 #E6F4E1 {
+  id_detail = 4
+  id_transaksi = 2
+  id_produk = 3
+  harga_jual = 3500
+  jumlah = 5
+  subtotal = 17500
+}
+
+' ---------- Objek kelas Produk (stok setelah transaksi kedua) ----------
+object "<u>produk1 : Produk</u>" as produk1 #E3EEFB {
+  id_produk = 1
+  kode_produk = "BRG001"
+  nama_produk = "Beras Premium 5 kg"
+  satuan = "karung"
+  harga_jual = 78000
+  stok = 8
+  stok_minimum = 3
+  dihapus_pada = NULL
+  /status_stok = "Tersedia"
+}
+object "<u>produk2 : Produk</u>" as produk2 #E3EEFB {
+  id_produk = 2
+  kode_produk = "BRG002"
+  nama_produk = "Minyak Goreng 1 L"
+  satuan = "botol"
+  harga_jual = 19000
+  stok = 4
+  stok_minimum = 5
+  dihapus_pada = NULL
+  /status_stok = "Menipis"
+}
+object "<u>produk3 : Produk</u>" as produk3 #E3EEFB {
+  id_produk = 3
+  kode_produk = "BRG003"
+  nama_produk = "Mi Instan Goreng"
+  satuan = "bungkus"
+  harga_jual = 3500
+  stok = 0
+  stok_minimum = 10
+  dihapus_pada = NULL
+  /status_stok = "Habis"
+}
+
+' ---------- Link antarobjek (instance relasi CD-01, mengikuti nilai foreign key) ----------
+pegawai1 -- trx1
+pegawai1 -- trx2
+trx1 -- detail1
+trx2 -- detail2
+trx2 -- detail3
+trx2 -- detail4
+detail1 -- produk1
+detail2 -- produk1
+detail3 -- produk2
+detail4 -- produk3
+' pemilik1 dan pegawai2 sengaja tanpa link: belum mencatat transaksi (multiplicity 0..*)
+
+legend bottom left
+  **KETERANGAN**
+  <color:#FFF4D6>████</color> Instance Pengguna
+  <color:#E6F4E1>████</color> Instance Kelas Utama
+  <color:#E3EEFB>████</color> Instance Master Data
+  <u>nama : Kelas</u>    Nama objek : nama kelas (digaris bawahi)
+  ——————   Link: relasi antar objek (instance asosiasi/komposisi)
+  atribut = nilai   Nilai atribut pada saat snapshot
+  
+  **CATATAN**
+  • pegawai1 mencatat trx1 (Rp78.000) dan trx2 (Rp133.500); pemilik1 dan pegawai2 belum mencatat transaksi.
+  • trx1 terdiri dari detail1; trx2 terdiri dari detail2, detail3, dan detail4.
+  • Status stok setelah trx2: Beras Premium 5 kg Tersedia, Minyak Goreng 1 L Menipis, Mi Instan Goreng Habis.
+  • Nilai password disamarkan; yang tersimpan berupa hash dari password_hash() (NFR-08).
+endlegend
+@enduml

@@ -1,0 +1,37 @@
+@startuml AD_UC20
+' AD-20 Activity Diagram Menambah Akun Pegawai
+' Use case : UC-20 Menambah Akun Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-41, FR-42, NFR-08 (SRS Tugas 2)
+title AD-20 Activity Diagram Menambah Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Tambah Akun;
+|Sistem|
+:Menampilkan form tambah akun;
+|Pemilik|
+:Mengisi nama, username, dan password;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi data akun;
+  if (Data lengkap, username unik, password ≥ 8 karakter?) then (Ya)
+    :Menyimpan akun dengan peran Pegawai dan password hash;
+    :Menampilkan pesan akun berhasil ditambahkan;
+  else (Tidak)
+    :Menampilkan pesan kesalahan sesuai kolom;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel akun tanpa menyimpan;
+  stop
+endif
+stop
+@enduml

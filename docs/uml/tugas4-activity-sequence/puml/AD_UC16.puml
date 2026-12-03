@@ -1,0 +1,32 @@
+@startuml AD_UC16
+' AD-16 Activity Diagram Menambah Stok
+' Use case : UC-16 Menambah Stok (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-30, FR-33 (SRS Tugas 2)
+title AD-16 Activity Diagram Menambah Stok
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Tambah Stok pada produk;
+|Sistem|
+:Menampilkan form tambah stok;
+|Pemilik|
+:Memasukkan jumlah barang masuk dan menekan Simpan;
+|Sistem|
+if (Jumlah bilangan bulat ≥ 1?) then (Ya)
+  :Menambahkan jumlah ke stok produk;
+  :Memperbarui status stok;
+  :Menampilkan pesan stok berhasil ditambahkan;
+else (Tidak)
+  :Menampilkan pesan kesalahan jumlah;
+  stop
+endif
+stop
+@enduml

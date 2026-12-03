@@ -1,0 +1,26 @@
+@startuml AD_UC05
+' AD-05 Activity Diagram Mencari Produk
+' Use case : UC-05 Mencari Produk (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir, M4 Produk & Stok
+' Kebutuhan: FR-12, FR-32 (SRS Tugas 2)
+title AD-05 Activity Diagram Mencari Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memasukkan kode atau nama produk pada kolom pencarian;
+|Sistem|
+:Mencari produk yang kode atau namanya sesuai;
+if (Produk ditemukan?) then (Ya)
+  :Menampilkan daftar produk beserta harga jual dan stok;
+else (Tidak)
+  :Menampilkan pesan “Produk tidak ditemukan”;
+endif
+stop
+@enduml

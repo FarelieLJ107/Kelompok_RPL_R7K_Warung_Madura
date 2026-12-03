@@ -1,0 +1,28 @@
+@startuml SD_UC05
+' SD-05 Sequence Diagram Mencari Produk
+' Dibuat dari : AD-05 (activity diagram) dan UC-05 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir, M4 Produk & Stok
+' Kebutuhan   : FR-12, FR-32 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-05 Sequence Diagram Mencari Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "KasirUI / ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. inputKataKunci(kataKunci)
+UI -> C : 2. cariProduk(kataKunci)
+C -> E : 3. cariByKodeAtauNama(kataKunci)
+E --> C : 4. hasilPencarian
+alt produk ditemukan
+  C --> UI : 5. daftarProduk
+  UI --> A : 6. tampilkanDaftarProduk()
+else produk tidak ditemukan
+  C --> UI : 5. hasilKosong
+  UI --> A : 6. tampilkanPesanProdukTidakDitemukan()
+end
+@enduml

@@ -1,0 +1,94 @@
+@startuml UC_00_Keseluruhan
+' Use Case Diagram Keseluruhan (Gambar 1)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Cakupan : Seluruh aktor, use case, dan relasi
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+title Use Case Diagram Keseluruhan (Gambar 1)
+
+' ===== Aktor =====
+actor "Pemilik" as Pemilik
+actor "Pegawai" as Pegawai
+
+' ===== Batas sistem dan use case =====
+rectangle "Aplikasi Kasir dan Manajemen Stok Warung" {
+  usecase "Login" as UC01
+  usecase "Logout" as UC02
+  usecase "Melihat Dashboard" as UC03
+  usecase "Melakukan Transaksi\nPenjualan" as UC04
+  usecase "Mencari Produk" as UC05
+  usecase "Menghitung Total\ndan Kembalian" as UC06
+  usecase "Menampilkan Struk" as UC07
+  usecase "Mencetak Struk" as UC08
+  usecase "Melihat Riwayat\nTransaksi" as UC09
+  usecase "Menyaring Transaksi\nper Tanggal" as UC10
+  usecase "Melihat Detail\nTransaksi" as UC11
+  usecase "Mengelola Produk\n& Stok" as UC12
+  usecase "Menambah Produk" as UC13
+  usecase "Mengubah Produk" as UC14
+  usecase "Menghapus Produk" as UC15
+  usecase "Menambah Stok" as UC16
+  usecase "Melihat Laporan" as UC17
+  usecase "Memilih Periode\nLaporan" as UC18
+  usecase "Mengelola Akun\nPegawai" as UC19
+  usecase "Menambah Akun\nPegawai" as UC20
+  usecase "Mereset Password\nPegawai" as UC21
+  usecase "Menghapus Akun\nPegawai" as UC22
+}
+
+' ===== Asosiasi aktor - use case =====
+Pemilik -- UC01
+Pemilik -- UC02
+Pemilik -- UC03
+Pemilik -- UC04
+Pemilik -- UC09
+Pemilik -- UC12
+Pemilik -- UC17
+Pemilik -- UC19
+UC01 -- Pegawai
+UC02 -- Pegawai
+UC04 -- Pegawai
+UC09 -- Pegawai
+
+' ===== Include: use case yang wajib dijalankan (panah ke use case yang dibutuhkan) =====
+UC03 ..> UC01 : <<include>>
+UC04 ..> UC01 : <<include>>
+UC09 ..> UC01 : <<include>>
+UC12 ..> UC01 : <<include>>
+UC17 ..> UC01 : <<include>>
+UC19 ..> UC01 : <<include>>
+UC04 ..> UC05 : <<include>>
+UC04 ..> UC06 : <<include>>
+UC04 ..> UC07 : <<include>>
+UC11 ..> UC07 : <<include>>
+
+' ===== Extend: use case opsional (panah ke use case utama) =====
+UC08 ..> UC07 : <<extend>>
+UC10 ..> UC09 : <<extend>>
+UC11 ..> UC09 : <<extend>>
+UC05 ..> UC12 : <<extend>>
+UC18 ..> UC17 : <<extend>>
+
+' ===== Generalisasi: use case khusus ke use case umum =====
+UC13 --|> UC12
+UC14 --|> UC12
+UC15 --|> UC12
+UC16 --|> UC12
+UC20 --|> UC19
+UC21 --|> UC19
+UC22 --|> UC19
+
+@enduml

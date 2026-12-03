@@ -1,0 +1,79 @@
+@startuml SM02_Objek_Transaksi
+' =====================================================================
+' SM-02  State Machine Diagram Objek Transaksi (Menu M2 Kasir)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Sumber : UC-04 s.d. UC-08 (Tugas 3), AD/SD-04 s.d. SD-08 (Tugas 4),
+'          FR-12 s.d. FR-21, NFR-04, NFR-05, NFR-13, NFR-22 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-02\nOBJEK TRANSAKSI (MENU KASIR)
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Transaksi" as OBJ {
+
+  ' ---------- Composite state: daftar belanja belum masuk database ----------
+  state "Belum Disimpan" as BD #FFF4D6 {
+    state "Daftar Belanja Kosong" as K1 #FFF4D6
+    K1 : Halaman Kasir baru dibuka atau
+    K1 : semua item dihapus
+    state "Daftar Belanja Terisi" as K2 #E3EEFB
+    K2 : Minimal satu item; subtotal dan
+    K2 : total belanja dihitung
+    state "Pembayaran Valid" as K3 #EFE6F7
+    K3 : Uang dibayar ≥ total belanja;
+    K3 : kembalian ditampilkan
+
+    ' [T2] masuk composite -> daftar kosong (UC-04)
+    [*] --> K1 : / siapkan daftar belanja kosong
+    ' [T3] (UC-04, UC-05, UC-06, FR-12 s.d. FR-15)
+    K1 --> K2 : tambah produk [jumlah ≤ stok]\n/ hitung subtotal & total
+    ' [T4] (UC-04 A.1-A.2, FR-16)
+    K1 --> K1 : tambah produk [jumlah > stok]\natau klik Simpan / tolak
+    ' [T5] (UC-04 A.1, A.3, UC-06 A.1, FR-15 s.d. FR-17)
+    K2 --> K2 : ubah item / input uang\n[uang < total] / hitung ulang\natau tampilkan pesan
+    ' [T6] (UC-04)
+    K2 --> K1 : hapus item\n[item terakhir]
+    ' [T7] (UC-06, FR-17)
+    K2 --> K3 : input uang\n[uang ≥ total]\n/ hitung kembalian
+    ' [T8] (UC-06 A.1)
+    K3 --> K2 : ubah item / uang\n[uang < total]
+    ' [T9] (UC-04)
+    K3 --> K1 : hapus item\n[item terakhir]
+    ' [T10] (UC-06)
+    K3 --> K3 : ubah item / uang [uang ≥ total]\n/ hitung ulang kembalian
+  }
+
+  note right of BD
+    Daftar belanja masih di halaman Kasir
+    (belum masuk database)
+  end note
+
+  state "Transaksi Tersimpan" as K4 #E6F4E1
+  K4 : Transaksi dan detail tersimpan,
+  K4 : stok berkurang, struk ditampilkan
+
+  state F1 <<end>>
+  state F2 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-04)
+  [*] --> BD : pilih menu Kasir
+  ' [T11] (UC-04, UC-07, FR-18 s.d. FR-21, NFR-13)
+  K3 --> K4 : klik Simpan Transaksi [stok cukup]\n/ simpan transaksi, kurangi stok
+  ' [T12] (UC-04 A.4, NFR-05)
+  K3 --> K2 : klik Simpan [stok tidak cukup]\n/ batalkan, tampilkan sisa stok
+  ' [T13] (UC-04 post-condition gagal) berlaku dari state mana pun di dalam BD
+  BD --> F1 : tinggalkan halaman Kasir\n/ daftar belanja tidak disimpan
+  ' [T14] (UC-08)
+  K4 --> K4 : klik Cetak / cetak struk
+  ' [T15] (NFR-22)
+  K4 --> F2 : transaksi selesai\n(tidak dapat diubah)
+}
+@enduml

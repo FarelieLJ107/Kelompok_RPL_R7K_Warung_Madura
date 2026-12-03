@@ -1,0 +1,46 @@
+@startuml DD01
+title Deployment Diagram DD-01 – Aplikasi Kasir dan Manajemen Stok Warung\nWarung Madura Berkah Bersama (PHP Native + MySQL pada XAMPP, jaringan lokal warung)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam nodeBackgroundColor #8FD0F2
+skinparam artifactBackgroundColor #FFFFFF
+skinparam frameBackgroundColor #FFFFFF
+left to right direction
+
+frame "Sistem Aplikasi Kasir Warung – Jaringan Lokal Warung Madura Berkah Bersama" {
+
+  node "Komputer/Laptop Warung\n(Server Lokal sekaligus Perangkat Kasir)" <<device>> as server {
+    node "Sistem Operasi Windows" <<executionEnvironment>> as os #CFEBFA {
+      node "XAMPP" <<executionEnvironment>> as xampp {
+        node "Apache Web Server + PHP\n(htdocs/kasir-warung, port 80)" <<executionEnvironment>> as apache #CFEBFA {
+          artifact "Halaman Web (*.php)\nlogin.php\ndashboard.php\nkasir.php\nstruk.php\nriwayat_transaksi.php\nproduk_stok.php\nlaporan.php\nakun_pegawai.php\nlogout.php" <<artifact>> as halaman
+          artifact "Kelas Controller (*.php)\nController.php\nAuthController.php\nDashboardController.php\nTransaksiController.php\nProdukController.php\nLaporanController.php\nAkunController.php" <<artifact>> as controller
+          artifact "Kelas Entitas (*.php)\nPengguna.php\nProduk.php\nTransaksi.php\nDetailTransaksi.php" <<artifact>> as entitas
+          artifact "config/database.php" <<artifact>> as config
+          artifact "assets: style.css, kasir.js" <<artifact>> as assets
+          artifact "phpMyAdmin" <<artifact>> as pma
+        }
+        node "MySQL Database Server\n(port 3306, InnoDB)" <<executionEnvironment>> as mysql #CFEBFA {
+          artifact "db_kasir_warung" <<artifact>> as db
+          artifact "db_kasir_warung.sql" <<artifact>> as dbsql
+        }
+      }
+      node "Web Browser\n(Chrome / Firefox / Edge)" <<executionEnvironment>> as browser1
+    }
+  }
+
+  node "Router Wi-Fi / Access Point\n(jaringan lokal warung)" <<device>> as router
+
+  node "Perangkat Pemilik\n(Ponsel / Laptop)" <<device>> as pemilik {
+    node "Web Browser\n(Chrome / Firefox / Edge)" <<executionEnvironment>> as browser2 #CFEBFA
+  }
+
+  node "Printer Struk\n(opsional)" <<device>> as printer
+}
+
+browser1 -- apache : <<HTTP>>\nlocalhost:80
+apache -- mysql : <<MySQLi>>\nTCP 3306 (localhost)
+server -- router : <<LAN / Wi-Fi>>
+router -- pemilik : <<Wi-Fi>>\nHTTP request ke IP komputer warung :80
+server -- printer : <<USB>>\ncetak struk via browser
+@enduml

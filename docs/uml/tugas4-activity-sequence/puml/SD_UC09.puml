@@ -1,0 +1,35 @@
+@startuml SD_UC09
+' SD-09 Sequence Diagram Melihat Riwayat Transaksi
+' Dibuat dari : AD-09 (activity diagram) dan UC-09 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M3 Riwayat Transaksi
+' Kebutuhan   : FR-22, FR-25, NFR-20 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-09 Sequence Diagram Melihat Riwayat Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "RiwayatTransaksiUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+A -> UI : 1. pilihMenuRiwayatTransaksi()
+UI -> C : 2. getRiwayat()
+C -> C : 3. getPeranSesi()
+alt peran Pemilik
+  C -> T : 4. getSemua()
+  T --> C : 5. daftarTransaksi
+else peran Pegawai
+  C -> C : 4. getIdPenggunaSesi()
+  C -> T : 5. getByPengguna(idPengguna)
+  T --> C : 6. daftarTransaksi
+end
+alt ada transaksi
+  C --> UI : 7. daftarTransaksi
+  UI --> A : 8. tampilkanDaftarTransaksi()
+else belum ada transaksi
+  C --> UI : 7. hasilKosong
+  UI --> A : 8. tampilkanPesanBelumAdaTransaksi()
+end
+@enduml

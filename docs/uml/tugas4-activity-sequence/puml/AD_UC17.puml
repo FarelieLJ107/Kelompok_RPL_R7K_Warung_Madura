@@ -1,0 +1,29 @@
+@startuml AD_UC17
+' AD-17 Activity Diagram Melihat Laporan
+' Use case : UC-17 Melihat Laporan (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M5 Laporan
+' Kebutuhan: FR-34, FR-36–FR-39 (SRS Tugas 2)
+title AD-17 Activity Diagram Melihat Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Laporan;
+|Sistem|
+:Menetapkan periode laporan hari berjalan;
+:Mengambil data transaksi pada periode;
+if (Ada transaksi?) then (Ya)
+  :Menghitung total pendapatan, jumlah transaksi, dan unit terjual;
+  :Menyusun rincian per produk dan produk terlaris;
+else (Tidak)
+  :Menyiapkan nilai 0 dan keterangan belum ada data;
+endif
+:Menampilkan laporan beserta daftar stok menipis dan habis;
+stop
+@enduml

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1058" viewBox="0 0 1840 1058" font-family="Liberation Sans, Arial, sans-serif">
+<rect width="1840" height="1058" fill="#ffffff"/>
+<text x="920.0" y="36.0" font-size="24" text-anchor="middle" fill="#1d2440" font-weight="bold">DEPLOYMENT DIAGRAM DD-01 — APLIKASI KASIR DAN MANAJEMEN STOK WARUNG</text>
+<text x="920.0" y="62.0" font-size="16" text-anchor="middle" fill="#1f1f1f">Warung Madura Berkah Bersama — PHP Native + MySQL pada XAMPP, diakses melalui jaringan lokal warung</text>
+<rect x="20" y="84" width="1800" height="874" fill="#ffffff" stroke="#444" stroke-width="1.6"/>
+<path d="M20,112 H618.203125 L630.203125,100 V84 " fill="#f2f2f2" stroke="#444" stroke-width="1.4"/>
+<path d="M21,85 H629.203125 V100 L618.203125,111 H21 Z" fill="#f2f2f2"/>
+<text x="32.0" y="104.0" font-size="15" text-anchor="start" fill="#1f1f1f" font-weight="bold">Sistem Aplikasi Kasir Warung — Jaringan Lokal Warung Madura Berkah Bersama</text>
+<polygon points="50,140 64,126 1264,126 1250,140" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<polygon points="1250,140 1264,126 1264,908 1250,922" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<rect x="50" y="140" width="1200" height="782" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<text x="650.0" y="162.0" font-size="16" text-anchor="middle" fill="#1f1f1f">«device»</text>
+<text x="650.0" y="183.0" font-size="18" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Komputer/Laptop Warung</text>
+<text x="650.0" y="204.0" font-size="16" text-anchor="middle" fill="#1f1f1f">(Server Lokal sekaligus Perangkat Kasir)</text>
+<polygon points="72,232 83,221 1233,221 1222,232" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<polygon points="1222,232 1233,221 1233,891 1222,902" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<rect x="72" y="232" width="1150" height="670" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<text x="647.0" y="254.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«executionEnvironment»</text>
+<text x="647.0" y="273.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Sistem Operasi Windows</text>
+<polygon points="92,300 102,290 892,290 882,300" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<polygon points="882,300 892,290 892,874 882,884" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<rect x="92" y="300" width="790" height="584" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<text x="487.0" y="322.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«executionEnvironment»</text>
+<text x="487.0" y="341.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">XAMPP</text>
+<polygon points="110,362 119,353 873,353 864,362" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<polygon points="864,362 873,353 873,665 864,674" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<rect x="110" y="362" width="754" height="312" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<text x="487.0" y="384.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«executionEnvironment»</text>
+<text x="487.0" y="403.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Apache Web Server + PHP</text>
+<text x="487.0" y="422.0" font-size="14" text-anchor="middle" fill="#1f1f1f">(htdocs/kasir-warung, port 80)</text>
+<rect x="124" y="444" width="236" height="206" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M338,451 h9 l5,5 v13 h-14 Z M347,451 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="234.0" y="463.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="234.0" y="480.0" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Halaman Web (*.php)</text>
+<text x="136.0" y="501.0" font-size="13" text-anchor="start" fill="#1f1f1f">login.php</text>
+<text x="136.0" y="518.0" font-size="13" text-anchor="start" fill="#1f1f1f">dashboard.php</text>
+<text x="136.0" y="535.0" font-size="13" text-anchor="start" fill="#1f1f1f">kasir.php</text>
+<text x="136.0" y="552.0" font-size="13" text-anchor="start" fill="#1f1f1f">struk.php</text>
+<text x="136.0" y="569.0" font-size="13" text-anchor="start" fill="#1f1f1f">riwayat_transaksi.php</text>
+<text x="136.0" y="586.0" font-size="13" text-anchor="start" fill="#1f1f1f">produk_stok.php</text>
+<text x="136.0" y="603.0" font-size="13" text-anchor="start" fill="#1f1f1f">laporan.php</text>
+<text x="136.0" y="620.0" font-size="13" text-anchor="start" fill="#1f1f1f">akun_pegawai.php</text>
+<text x="136.0" y="637.0" font-size="13" text-anchor="start" fill="#1f1f1f">logout.php</text>
+<rect x="372" y="444" width="236" height="168" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M586,451 h9 l5,5 v13 h-14 Z M595,451 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="482.0" y="463.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="482.0" y="480.0" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Kelas Controller (*.php)</text>
+<text x="384.0" y="501.0" font-size="13" text-anchor="start" fill="#1f1f1f">Controller.php</text>
+<text x="384.0" y="518.0" font-size="13" text-anchor="start" fill="#1f1f1f">AuthController.php</text>
+<text x="384.0" y="535.0" font-size="13" text-anchor="start" fill="#1f1f1f">DashboardController.php</text>
+<text x="384.0" y="552.0" font-size="13" text-anchor="start" fill="#1f1f1f">TransaksiController.php</text>
+<text x="384.0" y="569.0" font-size="13" text-anchor="start" fill="#1f1f1f">ProdukController.php</text>
+<text x="384.0" y="586.0" font-size="13" text-anchor="start" fill="#1f1f1f">LaporanController.php</text>
+<text x="384.0" y="603.0" font-size="13" text-anchor="start" fill="#1f1f1f">AkunController.php</text>
+<rect x="620" y="444" width="236" height="112" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M834,451 h9 l5,5 v13 h-14 Z M843,451 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="730.0" y="463.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="730.0" y="480.0" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Kelas Entitas (*.php)</text>
+<text x="632.0" y="501.0" font-size="13" text-anchor="start" fill="#1f1f1f">Pengguna.php</text>
+<text x="632.0" y="518.0" font-size="13" text-anchor="start" fill="#1f1f1f">Produk.php</text>
+<text x="632.0" y="535.0" font-size="13" text-anchor="start" fill="#1f1f1f">Transaksi.php</text>
+<text x="632.0" y="552.0" font-size="13" text-anchor="start" fill="#1f1f1f">DetailTransaksi.php</text>
+<rect x="372" y="620" width="236" height="40" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M586,627 h9 l5,5 v13 h-14 Z M595,627 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="482.0" y="639.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="482.0" y="656.0" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="bold">phpMyAdmin</text>
+<rect x="620" y="564" width="236" height="40" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M834,571 h9 l5,5 v13 h-14 Z M843,571 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="730.0" y="583.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="730.0" y="600.0" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="bold">config/database.php</text>
+<rect x="620" y="612" width="236" height="40" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M834,619 h9 l5,5 v13 h-14 Z M843,619 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="730.0" y="631.0" font-size="12" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="730.0" y="647.0" font-size="13" text-anchor="middle" fill="#1f1f1f" font-weight="bold">assets: style.css, kasir.js</text>
+<polygon points="110,740 119,731 873,731 864,740" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<polygon points="864,740 873,731 873,859 864,868" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<rect x="110" y="740" width="754" height="128" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<text x="487.0" y="762.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«executionEnvironment»</text>
+<text x="487.0" y="781.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">MySQL Database Server</text>
+<text x="487.0" y="800.0" font-size="14" text-anchor="middle" fill="#1f1f1f">(port 3306, InnoDB)</text>
+<rect x="124" y="814" width="360" height="44" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M462,821 h9 l5,5 v13 h-14 Z M471,821 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="296.0" y="833.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="296.0" y="850.0" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="bold">db_kasir_warung</text>
+<rect x="494" y="814" width="356" height="44" fill="#FFFFFF" stroke="#2c3e50" stroke-width="1.4"/>
+<path d="M828,821 h9 l5,5 v13 h-14 Z M837,821 v5 h5" fill="#fff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="664.0" y="833.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«artifact»</text>
+<text x="664.0" y="850.0" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="bold">db_kasir_warung.sql</text>
+<polyline points="242.0,674.0 242.0,740.0" fill="none" stroke="#1f1f1f" stroke-width="1.8"/>
+<rect x="248.0" y="683.0" width="78.0" height="21" fill="#8FD0F2"/>
+<text x="252.0" y="698.0" font-size="15" text-anchor="start" fill="#1f1f1f">«MySQLi»</text>
+<rect x="248.0" y="704.0" width="139.2" height="20" fill="#8FD0F2"/>
+<text x="252.0" y="718.0" font-size="14" text-anchor="start" fill="#1f1f1f">TCP 3306 (localhost)</text>
+<polygon points="975,430 984,421 1209,421 1200,430" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<polygon points="1200,430 1209,421 1209,533 1200,542" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<rect x="975" y="430" width="225" height="112" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<text x="1087.5" y="452.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«executionEnvironment»</text>
+<text x="1087.5" y="471.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Web Browser</text>
+<text x="1087.5" y="490.0" font-size="14" text-anchor="middle" fill="#1f1f1f">(Chrome / Firefox / Edge)</text>
+<text x="1087.5" y="564.0" font-size="13" text-anchor="middle" fill="#1f1f1f" font-style="italic">dipakai Pegawai / Pemilik</text>
+<text x="1087.5" y="581.0" font-size="13" text-anchor="middle" fill="#1f1f1f" font-style="italic">di meja kasir</text>
+<polyline points="873.0,486.0 975.0,486.0" fill="none" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="932.0" y="476.0" font-size="15" text-anchor="middle" fill="#1f1f1f">«HTTP»</text>
+<text x="932.0" y="508.0" font-size="14" text-anchor="middle" fill="#1f1f1f">localhost:80</text>
+<polygon points="1440,160 1454,146 1754,146 1740,160" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<polygon points="1740,160 1754,146 1754,242 1740,256" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<rect x="1440" y="160" width="300" height="96" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<text x="1590.0" y="182.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«device»</text>
+<text x="1590.0" y="201.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Router Wi-Fi / Access Point</text>
+<text x="1590.0" y="220.0" font-size="14" text-anchor="middle" fill="#1f1f1f">(jaringan lokal warung)</text>
+<polyline points="1264.0,212.0 1440.0,212.0" fill="none" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="1352.0" y="202.0" font-size="15" text-anchor="middle" fill="#1f1f1f">«LAN / Wi-Fi»</text>
+<polygon points="1400,420 1414,406 1794,406 1780,420" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<polygon points="1780,420 1794,406 1794,616 1780,630" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<rect x="1400" y="420" width="380" height="210" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<text x="1590.0" y="442.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«device»</text>
+<text x="1590.0" y="461.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Perangkat Pemilik</text>
+<text x="1590.0" y="480.0" font-size="14" text-anchor="middle" fill="#1f1f1f">(Ponsel / Laptop)</text>
+<polygon points="1450,512 1459,503 1739,503 1730,512" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<polygon points="1730,512 1739,503 1739,599 1730,608" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<rect x="1450" y="512" width="280" height="96" fill="#CFEBFA" stroke="#2c6f97" stroke-width="1.6"/>
+<text x="1590.0" y="534.0" font-size="13" text-anchor="middle" fill="#1f1f1f">«executionEnvironment»</text>
+<text x="1590.0" y="552.0" font-size="15" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Web Browser</text>
+<text x="1590.0" y="570.0" font-size="13" text-anchor="middle" fill="#1f1f1f">(Chrome / Firefox / Edge)</text>
+<polyline points="1590.0,256.0 1590.0,406.0" fill="none" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="1600.0" y="290.0" font-size="15" text-anchor="start" fill="#1f1f1f">«Wi-Fi»</text>
+<text x="1600.0" y="310.0" font-size="13" text-anchor="start" fill="#1f1f1f">HTTP request ke</text>
+<text x="1600.0" y="326.0" font-size="13" text-anchor="start" fill="#1f1f1f">IP komputer warung :80</text>
+<polygon points="1440,772 1454,758 1754,758 1740,772" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<polygon points="1740,772 1754,758 1754,854 1740,868" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<rect x="1440" y="772" width="300" height="96" fill="#8FD0F2" stroke="#1f5f86" stroke-width="1.6"/>
+<text x="1590.0" y="794.0" font-size="14" text-anchor="middle" fill="#1f1f1f">«device»</text>
+<text x="1590.0" y="813.0" font-size="16" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Printer Struk</text>
+<text x="1590.0" y="832.0" font-size="14" text-anchor="middle" fill="#1f1f1f">(opsional)</text>
+<polyline points="1251.0,824.0 1440.0,824.0" fill="none" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="1345.0" y="814.0" font-size="15" text-anchor="middle" fill="#1f1f1f">«USB»</text>
+<text x="1345.0" y="846.0" font-size="13" text-anchor="middle" fill="#1f1f1f">cetak struk via browser</text>
+<rect x="20" y="976" width="1800" height="72" rx="8" fill="#fff" stroke="#2b3550" stroke-width="1.4"/>
+<text x="36.0" y="1002.0" font-size="15" text-anchor="start" fill="#1f1f1f" font-weight="bold">KETERANGAN</text>
+<polygon points="170,1014 176,1008 212,1008 206,1014" fill="#8FD0F2" stroke="#1f5f86"/>
+<polygon points="206,1014 212,1008 212,1030 206,1036" fill="#8FD0F2" stroke="#1f5f86"/>
+<rect x="170" y="1014" width="36" height="22" fill="#8FD0F2" stroke="#1f5f86"/>
+<text x="222.0" y="1031.0" font-size="14" text-anchor="start" fill="#1f1f1f">Node «device» (perangkat keras)</text>
+<polygon points="468.90625,1014 474.90625,1008 510.90625,1008 504.90625,1014" fill="#CFEBFA" stroke="#2c6f97"/>
+<polygon points="504.90625,1014 510.90625,1008 510.90625,1030 504.90625,1036" fill="#CFEBFA" stroke="#2c6f97"/>
+<rect x="468.90625" y="1014" width="36" height="22" fill="#CFEBFA" stroke="#2c6f97"/>
+<text x="520.9" y="1031.0" font-size="14" text-anchor="start" fill="#1f1f1f">Node «executionEnvironment» (perangkat lunak)</text>
+<rect x="865.0625" y="1012" width="40" height="24" fill="#fff" stroke="#2c3e50"/>
+<text x="917.1" y="1031.0" font-size="14" text-anchor="start" fill="#1f1f1f">«artifact» (file/komponen aplikasi)</text>
+<polyline points="1165.5,1026.0 1207.5,1026.0" fill="none" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="1217.5" y="1031.0" font-size="14" text-anchor="start" fill="#1f1f1f">Communication path «protokol»</text>
+<rect x="1455.09375" y="1012" width="40" height="24" fill="#fff" stroke="#444"/>
+<rect x="1455.09375" y="1012" width="16" height="8" fill="#f2f2f2" stroke="#444"/>
+<text x="1507.1" y="1031.0" font-size="14" text-anchor="start" fill="#1f1f1f">Boundary / frame sistem</text>
+</svg>

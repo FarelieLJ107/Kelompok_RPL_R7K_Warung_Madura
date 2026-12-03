@@ -1,0 +1,26 @@
+@startuml SD_UC06
+' SD-06 Sequence Diagram Menghitung Total dan Kembalian
+' Dibuat dari : AD-06 (activity diagram) dan UC-06 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir
+' Kebutuhan   : FR-15, FR-17, NFR-02 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-06 Sequence Diagram Menghitung Total dan Kembalian
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "KasirUI" as UI
+A -> UI : 1. ubahDaftarBelanja()
+UI -> UI : 2. hitungSubtotal()
+UI -> UI : 3. hitungTotal()
+UI --> A : 4. tampilkanTotal()
+A -> UI : 5. inputUangDibayar(uang)
+alt uang ≥ total
+  UI -> UI : 6. hitungKembalian()
+  UI --> A : 7. tampilkanKembalian()
+else uang < total
+  UI --> A : 6. tampilkanPesanUangKurang()
+end
+@enduml

@@ -1,0 +1,37 @@
+@startuml AD_UC21
+' AD-21 Activity Diagram Mereset Password Pegawai
+' Use case : UC-21 Mereset Password Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-42, FR-43, NFR-08 (SRS Tugas 2)
+title AD-21 Activity Diagram Mereset Password Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Reset Password pada akun;
+|Sistem|
+:Menampilkan form reset password;
+|Pemilik|
+:Memasukkan password baru;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi password baru;
+  if (Password ≥ 8 karakter?) then (Ya)
+    :Menyimpan password baru dalam bentuk hash;
+    :Menampilkan pesan password berhasil direset;
+  else (Tidak)
+    :Menampilkan pesan kesalahan password;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel akun, password tidak berubah;
+  stop
+endif
+stop
+@enduml

@@ -1,0 +1,31 @@
+@startuml AD_UC09
+' AD-09 Activity Diagram Melihat Riwayat Transaksi
+' Use case : UC-09 Melihat Riwayat Transaksi (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M3 Riwayat Transaksi
+' Kebutuhan: FR-22, FR-25, NFR-20 (SRS Tugas 2)
+title AD-09 Activity Diagram Melihat Riwayat Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih menu Riwayat Transaksi;
+|Sistem|
+:Memeriksa peran pengguna yang sedang login;
+if (Peran pengguna?) then (Pemilik)
+  :Mengambil seluruh transaksi;
+else (Pegawai)
+  :Mengambil transaksi milik akun sendiri;
+endif
+if (Ada transaksi?) then (Ya)
+  :Menampilkan daftar transaksi, terbaru di atas;
+else (Tidak)
+  :Menampilkan pesan “Belum ada transaksi”;
+endif
+stop
+@enduml

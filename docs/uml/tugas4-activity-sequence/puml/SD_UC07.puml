@@ -1,0 +1,32 @@
+@startuml SD_UC07
+' SD-07 Sequence Diagram Menampilkan Struk
+' Dibuat dari : AD-07 (activity diagram) dan UC-07 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan   : FR-21, FR-24, FR-25 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-07 Sequence Diagram Menampilkan Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "StrukUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. bukaStruk(idTransaksi)
+UI -> C : 2. getStruk(idTransaksi)
+C -> T : 3. getById(idTransaksi)
+T --> C : 4. dataTransaksi
+C -> C : 5. cekAksesTransaksi(dataTransaksi)
+alt Pemilik atau pencatat transaksi
+  C -> D : 6. getByTransaksi(idTransaksi)
+  D --> C : 7. daftarItem
+  C --> UI : 8. dataStruk
+  UI --> A : 9. tampilkanStruk()
+else bukan pencatat (Pegawai lain)
+  C --> UI : 6. aksesDitolak
+  UI --> A : 7. tampilkanPesanAksesDitolak()
+end
+@enduml

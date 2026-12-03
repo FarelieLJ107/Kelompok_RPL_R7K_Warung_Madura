@@ -1,0 +1,117 @@
+@startuml SM01_Sistem_Sesi_Pengguna
+' =====================================================================
+' SM-01  State Machine Diagram Sistem (Objek: Sesi Pengguna)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Sumber : UC-01 s.d. UC-22 (Tugas 3), AD/SD-01, 02, 03, 04, 09, 12, 17, 19 (Tugas 4),
+'          FR-01 s.d. FR-08, NFR-10, NFR-19 s.d. NFR-21 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-01\nAPLIKASI KASIR DAN MANAJEMEN STOK WARUNG
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Sesi Pengguna" as OBJ {
+
+  ' ---------- State tunggal ----------
+  state "Belum Login" as BL #FFF4D6
+  BL : Halaman Login ditampilkan;
+  BL : menu belum dapat diakses
+
+  state "Memverifikasi Akun" as VA #EFE6F7
+  VA : Sistem mencocokkan username dan
+  VA : password dengan database
+
+  ' ---------- Pseudostate choice: pilihan menu Pemilik ----------
+  state CP <<choice>>
+
+  ' ---------- Composite state: Login sebagai Pemilik (M1-M6) ----------
+  state "Login sebagai Pemilik" as PML #E3EEFB {
+    state "Dashboard (M1)" as P1 #E3EEFB
+    P1 : Ringkasan penjualan hari ini,
+    P1 : produk terlaris, dan stok menipis
+    state "Kasir (M2)" as P2 #E3EEFB
+    P2 : Mencatat transaksi penjualan
+    state "Riwayat Transaksi (M3)" as P3 #E3EEFB
+    P3 : Menampilkan seluruh transaksi
+    state "Produk & Stok (M4)" as P4 #E3EEFB
+    P4 : Mengelola produk dan stok
+    state "Laporan (M5)" as P5 #E3EEFB
+    P5 : Laporan penjualan per periode
+    state "Kelola Akun Pegawai (M6)" as P6 #E3EEFB
+    P6 : Mengelola akun Pegawai
+
+    ' [T7] masuk composite -> Dashboard (UC-01, UC-03)
+    [*] --> P1 : / tampilkan Dashboard
+  }
+
+  ' ---------- Composite state: Login sebagai Pegawai (M2, M3) ----------
+  state "Login sebagai Pegawai" as PGW #E6F4E1 {
+    state "Kasir (M2)" as G1 #E6F4E1
+    G1 : Mencatat transaksi penjualan
+    state "Riwayat Transaksi (M3)" as G2 #E6F4E1
+    G2 : Hanya transaksi yang dicatat
+    G2 : akun sendiri
+
+    ' [T15] masuk composite -> Kasir (UC-01, FR-06)
+    [*] --> G1 : / tampilkan Kasir
+    ' [T16] (UC-09, NFR-20)
+    G1 --> G2 : pilih menu\nRiwayat Transaksi
+    ' [T17] (UC-04)
+    G2 --> G1 : pilih menu Kasir
+  }
+
+  note right of PML
+    Sesi aktif dengan hak akses M1–M6
+  end note
+
+  note right of PGW
+    Sesi aktif dengan hak akses M2 dan M3 (milik sendiri)
+    ----
+    <i>internal transition</i> [T18] (UC-01 A.4, FR-07):
+    buka halaman Pemilik via URL / tampilkan akses ditolak
+  end note
+
+  state F0 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-01)
+  [*] --> BL : buka aplikasi
+  ' [T2] (UC-01, FR-01)
+  BL -right-> VA : klik “Masuk”
+  ' [T3] (UC-01 A.3, FR-08)
+  BL --> BL : buka URL halaman lain\n/ arahkan ke Login
+  ' [T4] (UC-01 A.1-A.2, FR-03)
+  VA --> BL : [data tidak valid]\n/ tampilkan pesan error
+  ' [T5] (UC-01, FR-02, FR-05)
+  VA --> PML : [valid, peran = Pemilik]\n/ buat sesi
+  ' [T6] (UC-01, FR-02, FR-06)
+  VA --> PGW : [valid, peran = Pegawai]\n/ buat sesi
+  ' [T8] (NFR-19) berlaku dari state mana pun di dalam PML
+  PML --> CP : pilih menu\npada navigasi
+  ' [T9] (UC-03, FR-09 s.d. FR-11)
+  CP --> P1 : [Dashboard]
+  ' [T10] (UC-04)
+  CP --> P2 : [Kasir]
+  ' [T11] (UC-09)
+  CP --> P3 : [Riwayat Transaksi]
+  ' [T12] (UC-12)
+  CP --> P4 : [Produk & Stok]
+  ' [T13] (UC-17)
+  CP --> P5 : [Laporan]
+  ' [T14] (UC-19)
+  CP --> P6 : [Kelola Akun Pegawai]
+  ' [T19] (UC-02, FR-04, NFR-10)
+  PML --> BL : klik Logout atau\n[tidak aktif 30 menit]\n/ hapus sesi
+  ' [T20] (UC-02, FR-04, NFR-10)
+  PGW --> BL : klik Logout atau\n[tidak aktif 30 menit]\n/ hapus sesi
+  ' [T21]
+  BL --> F0 : tutup aplikasi
+}
+@enduml

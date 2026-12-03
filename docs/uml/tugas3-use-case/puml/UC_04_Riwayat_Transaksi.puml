@@ -1,0 +1,51 @@
+@startuml UC_04_Riwayat_Transaksi
+' Use Case Diagram Riwayat Transaksi (M3)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Cakupan : Menu M3 Riwayat Transaksi
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+title Use Case Diagram Riwayat Transaksi (M3)
+
+' ===== Aktor =====
+actor "Pemilik" as Pemilik
+actor "Pegawai" as Pegawai
+
+' ===== Batas sistem dan use case =====
+rectangle "Aplikasi Kasir dan Manajemen Stok Warung" {
+  usecase "Melihat Riwayat\nTransaksi" as UC09
+  usecase "Menyaring Transaksi\nper Tanggal" as UC10
+  usecase "Melihat Detail\nTransaksi" as UC11
+  usecase "Menampilkan Struk" as UC07
+  usecase "Mencetak Struk" as UC08
+  usecase "Login" as UC01
+}
+
+' ===== Asosiasi aktor - use case =====
+Pemilik -- UC01
+Pemilik -- UC09
+UC01 -- Pegawai
+UC09 -- Pegawai
+
+' ===== Include: use case yang wajib dijalankan (panah ke use case yang dibutuhkan) =====
+UC09 ..> UC01 : <<include>>
+UC11 ..> UC07 : <<include>>
+
+' ===== Extend: use case opsional (panah ke use case utama) =====
+UC08 ..> UC07 : <<extend>>
+UC10 ..> UC09 : <<extend>>
+UC11 ..> UC09 : <<extend>>
+
+@enduml

@@ -1,0 +1,143 @@
+@startuml CD02_Kelas_Kontrol
+' ==================================================================
+' CD-02 Class Diagram Kelas Kontrol (Controller)
+' Proyek : Aplikasi Kasir dan Manajemen Stok Warung (Warung Madura Berkah Bersama)
+' Sumber : Objek control SD-01..SD-22 (Tugas 4), hak akses FR-07, NFR-19..NFR-21 (SRS Tugas 2)
+' Tools  : PlantUML (plantuml.com/plantuml atau ekstensi PlantUML VS Code)
+' ==================================================================
+
+title Class Diagram CD-02 – Kelas Kontrol (Controller)\nPewarisan dari Controller dan dependency ke kelas entitas
+
+' ---------- Pengaturan tampilan ----------
+skinparam shadowing false
+skinparam defaultFontName Arial
+' visibility ditulis sebagai simbol + - # (bukan ikon)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 70
+' sembunyikan ikon huruf C pada kepala kelas
+hide circle
+
+' ---------- Kelas induk (abstrak) ----------
+abstract class Controller <<abstract>> #EFE6F7 {
+  # cekHakAkses(peran) : bool
+  # getPeranSesi() : string
+  # getIdPenggunaSesi() : int
+  # validasiPeriode(tglAwal, tglAkhir) : bool
+}
+
+' ---------- AuthController -> menu Halaman Login, semua halaman ----------
+class AuthController #EFE6F7 {
+  + login(username, password) : bool
+  + logout() : void
+  - verifikasiPassword(password, hash) : bool
+  - buatSesi(idPengguna, peran) : void
+  - hapusSesi() : void
+}
+
+' ---------- AkunController -> menu M6 Kelola Akun Pegawai ----------
+class AkunController #EFE6F7 {
+  + getDaftarPegawai() : List<Pengguna>
+  + tambahAkun(data) : bool
+  + resetPassword(idPengguna, password) : bool
+  + hapusAkun(idPengguna) : bool
+  - validasiData(data) : bool
+  - validasiPassword(password) : bool
+  - hashPassword(password) : string
+}
+
+' ---------- DashboardController -> menu M1 Dashboard ----------
+class DashboardController #EFE6F7 {
+  + getDataDashboard() : array
+}
+
+' ---------- TransaksiController -> menu M2 Kasir, M3 Riwayat Transaksi ----------
+class TransaksiController #EFE6F7 {
+  + simpanTransaksi(daftarBelanja, uangDibayar) : int
+  + getStruk(idTransaksi) : array
+  + getRiwayat() : List<Transaksi>
+  + filterTransaksi(tglAwal, tglAkhir) : List<Transaksi>
+  + getDetail(idTransaksi) : array
+  - validasiTransaksi(daftarBelanja, uangDibayar) : bool
+  - batalkanPenyimpanan() : void
+  - cekAksesTransaksi(dataTransaksi) : bool
+}
+
+' ---------- LaporanController -> menu M5 Laporan ----------
+class LaporanController #EFE6F7 {
+  + getLaporan(tglAwal, tglAkhir) : array
+  - siapkanNilaiNol() : array
+}
+
+' ---------- ProdukController -> menu M4 Produk & Stok, M2 Kasir ----------
+class ProdukController #EFE6F7 {
+  + cariProduk(kataKunci) : List<Produk>
+  + getDaftarProduk() : List<Produk>
+  + getProduk(idProduk) : Produk
+  + tambahProduk(data) : bool
+  + ubahProduk(idProduk, data) : bool
+  + hapusProduk(idProduk) : bool
+  + tambahStok(idProduk, jumlah) : bool
+  - validasiData(data) : bool
+  - validasiJumlah(jumlah) : bool
+  - tentukanStatusStok(produk) : string
+}
+
+' ---------- Kelas entitas (atribut & method lengkap pada CD-01) ----------
+class Pengguna <<entity>> #FFF4D6 {
+  {field} (atribut & method: lihat CD-01)
+}
+class Transaksi <<entity>> #E6F4E1 {
+  {field} (atribut & method: lihat CD-01)
+}
+class DetailTransaksi <<entity>> #E6F4E1 {
+  {field} (atribut & method: lihat CD-01)
+}
+class Produk <<entity>> #E3EEFB {
+  {field} (atribut & method: lihat CD-01)
+}
+' kelas entitas cukup ditampilkan nama dan rujukannya (kompartemen method disembunyikan)
+hide <<entity>> methods
+
+' ---------- Generalisasi: setiap controller mewarisi Controller ----------
+Controller <|-- AuthController
+Controller <|-- AkunController
+Controller <|-- DashboardController
+Controller <|-- TransaksiController
+Controller <|-- LaporanController
+Controller <|-- ProdukController
+
+' ---------- Dependency: controller memanggil method kelas entitas ----------
+AuthController ..> Pengguna
+AkunController ..> Pengguna
+DashboardController ..> Transaksi
+DashboardController ..> DetailTransaksi
+DashboardController ..> Produk
+TransaksiController ..> Transaksi
+TransaksiController ..> DetailTransaksi
+TransaksiController ..> Produk
+LaporanController ..> Transaksi
+LaporanController ..> DetailTransaksi
+LaporanController ..> Produk
+ProdukController ..> Produk
+
+legend bottom left
+  **KETERANGAN**
+  <color:#EFE6F7>████</color> Kelas Kontrol (Controller)
+  <color:#E6F4E1>████</color> Entitas Utama
+  <color:#E3EEFB>████</color> Entitas Master Data
+  <color:#FFF4D6>████</color> Entitas Pengguna
+  
+  **KETERANGAN RELASI**
+  ——————▷   Generalisasi / pewarisan dari Controller
+  - - - - - ->   Dependency (controller memanggil method entitas)
+  + / - / #        public / private / protected
+  «abstract»      Kelas abstrak (nama miring), tidak dibuat objeknya
+  
+  **CATATAN**
+  • Setiap controller mewarisi pemeriksaan sesi dan hak akses dari Controller (FR-07, FR-08, NFR-19–NFR-21).
+  • Method public (+) dipanggil dari halaman (boundary); method private (-) hanya dipanggil di dalam controller itu sendiri.
+  • Atribut dan method lengkap kelas entitas terdapat pada CD-01.
+endlegend
+@enduml

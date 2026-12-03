@@ -1,0 +1,37 @@
+@startuml SD_UC01
+' SD-01 Sequence Diagram Login
+' Dibuat dari : AD-01 (activity diagram) dan UC-01 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : Halaman Login
+' Kebutuhan   : FR-01–FR-03, FR-05–FR-08 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-01 Sequence Diagram Login
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "LoginUI" as UI
+control "AuthController" as C
+entity "Pengguna" as E
+A -> UI : 1. bukaHalamanLogin()
+UI --> A : 2. tampilkanFormLogin()
+A -> UI : 3. inputUsernamePassword(username, password)
+A -> UI : 4. klikMasuk()
+UI -> C : 5. login(username, password)
+C -> E : 6. getByUsername(username)
+E --> C : 7. dataPengguna
+C -> C : 8. verifikasiPassword(password, hash)
+alt data valid, peran Pemilik
+  C -> C : 9. buatSesi(idPengguna, peran, nama)
+  C --> UI : 10. loginBerhasil(Pemilik)
+  UI --> A : 11. tampilkanDashboard()
+else data valid, peran Pegawai
+  C -> C : 9. buatSesi(idPengguna, peran, nama)
+  C --> UI : 10. loginBerhasil(Pegawai)
+  UI --> A : 11. tampilkanKasir()
+else data tidak valid
+  C --> UI : 9. loginGagal()
+  UI --> A : 10. tampilkanPesanError()
+end
+@enduml

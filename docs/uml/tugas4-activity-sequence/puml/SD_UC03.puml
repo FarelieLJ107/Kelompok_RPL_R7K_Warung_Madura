@@ -1,0 +1,35 @@
+@startuml SD_UC03
+' SD-03 Sequence Diagram Melihat Dashboard
+' Dibuat dari : AD-03 (activity diagram) dan UC-03 (use case)
+' Aktor       : Pemilik
+' Menu        : M1 Dashboard
+' Kebutuhan   : FR-09–FR-11 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-03 Sequence Diagram Melihat Dashboard
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "DashboardUI" as UI
+control "DashboardController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+entity "Produk" as E
+A -> UI : 1. pilihMenuDashboard()
+UI -> C : 2. getDataDashboard()
+C -> C : 3. cekHakAkses(Pemilik)
+C -> T : 4. getRingkasanHariIni()
+T --> C : 5. totalPenjualan, jumlahTransaksi
+C -> D : 6. getProdukTerlaris(bulanBerjalan, 5)
+D --> C : 7. daftarTerlaris
+C -> E : 8. getStokMenipis()
+E --> C : 9. daftarStokMenipis
+alt ada transaksi hari ini
+  C --> UI : 10. dataDashboard
+  UI --> A : 11. tampilkanRingkasan()
+else belum ada transaksi
+  C --> UI : 10. dataDashboard (nilai 0)
+  UI --> A : 11. tampilkanKeteranganBelumAdaData()
+end
+@enduml

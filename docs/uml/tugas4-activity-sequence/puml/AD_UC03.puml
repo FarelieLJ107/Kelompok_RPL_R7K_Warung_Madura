@@ -1,0 +1,28 @@
+@startuml AD_UC03
+' AD-03 Activity Diagram Melihat Dashboard
+' Use case : UC-03 Melihat Dashboard (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M1 Dashboard
+' Kebutuhan: FR-09–FR-11 (SRS Tugas 2)
+title AD-03 Activity Diagram Melihat Dashboard
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Dashboard;
+|Sistem|
+:Mengambil data transaksi dan data stok produk;
+if (Ada transaksi hari ini?) then (Ya)
+  :Menampilkan total penjualan dan jumlah transaksi hari ini;
+else (Tidak)
+  :Menampilkan Rp0, jumlah 0, dan keterangan “Belum ada data penjualan”;
+endif
+:Menampilkan maksimal 5 produk terlaris bulan berjalan;
+:Menampilkan daftar produk stok menipis dan habis;
+stop
+@enduml
