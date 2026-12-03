@@ -1,0 +1,1506 @@
+' Syntax PlantUML seluruh Activity Diagram (AD-01..AD-22) dan Sequence Diagram (SD-01..SD-22)
+' Tugas 4 RPL - Aplikasi Kasir dan Manajemen Stok Warung (Warung Madura Berkah Bersama), versi 1.1
+' Setiap blok @startuml ... @enduml menghasilkan satu diagram.
+
+@startuml AD_UC01
+' AD-01 Activity Diagram Login
+' Use case : UC-01 Login (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : Halaman Login
+' Kebutuhan: FR-01–FR-03, FR-05–FR-08 (SRS Tugas 2)
+title AD-01 Activity Diagram Login
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Membuka halaman Login;
+|Sistem|
+:Menampilkan form login;
+|Pemilik, Pegawai|
+:Memasukkan username dan password;
+:Menekan tombol Masuk;
+|Sistem|
+:Memverifikasi username dan password pada database;
+if (Data valid?) then (Ya)
+  :Membuat sesi login;
+  if (Peran pengguna?) then (Pemilik)
+    :Menampilkan halaman Dashboard;
+  else (Pegawai)
+    :Menampilkan halaman Kasir;
+  endif
+else (Tidak)
+  :Menampilkan pesan “Username atau password salah”;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC02
+' AD-02 Activity Diagram Logout
+' Use case : UC-02 Logout (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : Semua halaman
+' Kebutuhan: FR-04, NFR-10 (SRS Tugas 2)
+title AD-02 Activity Diagram Logout
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Menekan tombol Logout pada menu navigasi;
+|Sistem|
+:Menghapus sesi login pengguna;
+:Menampilkan halaman Login;
+stop
+@enduml
+
+@startuml AD_UC03
+' AD-03 Activity Diagram Melihat Dashboard
+' Use case : UC-03 Melihat Dashboard (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M1 Dashboard
+' Kebutuhan: FR-09–FR-11 (SRS Tugas 2)
+title AD-03 Activity Diagram Melihat Dashboard
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Dashboard;
+|Sistem|
+:Mengambil data transaksi dan data stok produk;
+if (Ada transaksi hari ini?) then (Ya)
+  :Menampilkan total penjualan dan jumlah transaksi hari ini;
+else (Tidak)
+  :Menampilkan Rp0, jumlah 0, dan keterangan “Belum ada data penjualan”;
+endif
+:Menampilkan maksimal 5 produk terlaris bulan berjalan;
+:Menampilkan daftar produk stok menipis dan habis;
+stop
+@enduml
+
+@startuml AD_UC04
+' AD-04 Activity Diagram Melakukan Transaksi Penjualan
+' Use case : UC-04 Melakukan Transaksi Penjualan (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir
+' Kebutuhan: FR-13, FR-14, FR-16, FR-18–FR-20 (SRS Tugas 2)
+title AD-04 Activity Diagram Melakukan Transaksi Penjualan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih menu Kasir;
+|Sistem|
+:Menampilkan halaman Kasir dengan daftar belanja kosong;
+|Pemilik, Pegawai|
+repeat
+  :Mencari produk berdasarkan kode atau nama (UC-05);
+|Sistem|
+  :Menampilkan produk yang sesuai beserta harga dan stok;
+|Pemilik, Pegawai|
+  :Memilih produk dan memasukkan jumlah;
+|Sistem|
+  if (Jumlah ≤ stok?) then (Ya)
+    :Menambahkan produk ke daftar belanja;
+    :Menghitung subtotal dan total belanja (UC-06);
+  else (Tidak)
+    :Menampilkan pesan sisa stok produk;
+  endif
+|Pemilik, Pegawai|
+repeat while (Masih ada barang?) is (Ya) not (Tidak)
+:Memasukkan uang yang dibayar;
+|Sistem|
+:Menghitung kembalian (UC-06);
+|Pemilik, Pegawai|
+:Menekan tombol Simpan Transaksi;
+|Sistem|
+if (Daftar belanja terisi dan uang ≥ total?) then (Ya)
+  :Memeriksa ulang stok setiap produk;
+  if (Stok mencukupi?) then (Ya)
+    :Menyimpan transaksi dan detail transaksi;
+    :Mengurangi stok produk;
+    :Menampilkan struk transaksi (UC-07);
+  else (Tidak)
+    :Membatalkan penyimpanan dan menampilkan sisa stok;
+    stop
+  endif
+else (Tidak)
+  :Menampilkan pesan kesalahan penyebab penolakan;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC05
+' AD-05 Activity Diagram Mencari Produk
+' Use case : UC-05 Mencari Produk (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir, M4 Produk & Stok
+' Kebutuhan: FR-12, FR-32 (SRS Tugas 2)
+title AD-05 Activity Diagram Mencari Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memasukkan kode atau nama produk pada kolom pencarian;
+|Sistem|
+:Mencari produk yang kode atau namanya sesuai;
+if (Produk ditemukan?) then (Ya)
+  :Menampilkan daftar produk beserta harga jual dan stok;
+else (Tidak)
+  :Menampilkan pesan “Produk tidak ditemukan”;
+endif
+stop
+@enduml
+
+@startuml AD_UC06
+' AD-06 Activity Diagram Menghitung Total dan Kembalian
+' Use case : UC-06 Menghitung Total dan Kembalian (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir
+' Kebutuhan: FR-15, FR-17, NFR-02 (SRS Tugas 2)
+title AD-06 Activity Diagram Menghitung Total dan Kembalian
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Menambah atau mengubah item pada daftar belanja;
+|Sistem|
+:Menghitung subtotal setiap item (harga jual × jumlah);
+:Menjumlahkan seluruh subtotal menjadi total belanja;
+:Menampilkan total belanja;
+|Pemilik, Pegawai|
+:Memasukkan uang yang dibayar;
+|Sistem|
+if (Uang dibayar ≥ total?) then (Ya)
+  :Menghitung kembalian (uang dibayar − total);
+  :Menampilkan kembalian dalam format Rupiah;
+else (Tidak)
+  :Menampilkan pesan uang dibayar kurang dari total belanja;
+endif
+stop
+@enduml
+
+@startuml AD_UC07
+' AD-07 Activity Diagram Menampilkan Struk
+' Use case : UC-07 Menampilkan Struk (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan: FR-21, FR-24, FR-25 (SRS Tugas 2)
+title AD-07 Activity Diagram Menampilkan Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Membuka struk transaksi;
+|Sistem|
+:Memeriksa hak akses terhadap transaksi;
+if (Pemilik atau pencatat transaksi?) then (Ya)
+  :Mengambil data transaksi dan detail item;
+  :Menampilkan struk beserta tombol Cetak;
+else (Tidak)
+  :Menampilkan pesan akses ditolak;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC08
+' AD-08 Activity Diagram Mencetak Struk
+' Use case : UC-08 Mencetak Struk (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan: FR-21 (SRS Tugas 2)
+title AD-08 Activity Diagram Mencetak Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Menekan tombol Cetak pada halaman struk;
+|Sistem|
+:Membuka dialog cetak browser;
+|Pemilik, Pegawai|
+if (Lanjut mencetak?) then (Ya)
+  :Memilih printer dan menekan Cetak;
+|Sistem|
+  :Mengirim struk ke printer;
+else (Tidak)
+  :Menutup dialog dan tetap menampilkan struk;
+endif
+stop
+@enduml
+
+@startuml AD_UC09
+' AD-09 Activity Diagram Melihat Riwayat Transaksi
+' Use case : UC-09 Melihat Riwayat Transaksi (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M3 Riwayat Transaksi
+' Kebutuhan: FR-22, FR-25, NFR-20 (SRS Tugas 2)
+title AD-09 Activity Diagram Melihat Riwayat Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih menu Riwayat Transaksi;
+|Sistem|
+:Memeriksa peran pengguna yang sedang login;
+if (Peran pengguna?) then (Pemilik)
+  :Mengambil seluruh transaksi;
+else (Pegawai)
+  :Mengambil transaksi milik akun sendiri;
+endif
+if (Ada transaksi?) then (Ya)
+  :Menampilkan daftar transaksi, terbaru di atas;
+else (Tidak)
+  :Menampilkan pesan “Belum ada transaksi”;
+endif
+stop
+@enduml
+
+@startuml AD_UC10
+' AD-10 Activity Diagram Menyaring Transaksi per Tanggal
+' Use case : UC-10 Menyaring Transaksi per Tanggal (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M3 Riwayat Transaksi
+' Kebutuhan: FR-23 (SRS Tugas 2)
+title AD-10 Activity Diagram Menyaring Transaksi per Tanggal
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih tanggal awal dan tanggal akhir;
+:Menekan tombol Tampilkan;
+|Sistem|
+if (Tanggal awal ≤ tanggal akhir?) then (Ya)
+  :Mengambil transaksi pada rentang tanggal sesuai hak akses;
+  if (Ada transaksi?) then (Ya)
+    :Menampilkan daftar transaksi hasil penyaringan;
+  else (Tidak)
+    :Menampilkan pesan “Tidak ada transaksi pada periode ini”;
+  endif
+else (Tidak)
+  :Menampilkan pesan kesalahan tanggal;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC11
+' AD-11 Activity Diagram Melihat Detail Transaksi
+' Use case : UC-11 Melihat Detail Transaksi (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M3 Riwayat Transaksi
+' Kebutuhan: FR-24, FR-25 (SRS Tugas 2)
+title AD-11 Activity Diagram Melihat Detail Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih salah satu transaksi pada daftar riwayat;
+|Sistem|
+:Memeriksa hak akses terhadap transaksi;
+if (Pemilik atau pencatat transaksi?) then (Ya)
+  :Mengambil data transaksi dan daftar item;
+  :Menampilkan detail transaksi dan struk (UC-07);
+else (Tidak)
+  :Menampilkan pesan akses ditolak;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC12
+' AD-12 Activity Diagram Mengelola Produk & Stok
+' Use case : UC-12 Mengelola Produk & Stok (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-26, FR-33, NFR-19, NFR-26 (SRS Tugas 2)
+title AD-12 Activity Diagram Mengelola Produk & Stok
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Produk & Stok;
+|Sistem|
+:Mengambil data produk;
+if (Data produk ada?) then (Ya)
+  :Menentukan status stok: Habis, Menipis, atau Tersedia;
+  :Menampilkan tabel produk, tombol aksi, dan kolom pencarian;
+else (Tidak)
+  :Menampilkan pesan “Belum ada data produk”;
+endif
+|Pemilik|
+:Memilih aksi: tambah, ubah, hapus, tambah stok, atau cari;
+stop
+@enduml
+
+@startuml AD_UC13
+' AD-13 Activity Diagram Menambah Produk
+' Use case : UC-13 Menambah Produk (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-27, FR-28 (SRS Tugas 2)
+title AD-13 Activity Diagram Menambah Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Tambah Produk;
+|Sistem|
+:Menampilkan form tambah produk;
+|Pemilik|
+:Mengisi kode, nama, satuan, harga jual, stok awal, dan stok minimum;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi data produk;
+  if (Data valid dan kode belum terdaftar?) then (Ya)
+    :Menyimpan produk ke database;
+    :Menampilkan pesan berhasil dan memperbarui tabel produk;
+  else (Tidak)
+    :Menampilkan pesan kesalahan sesuai kolom;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel produk tanpa menyimpan;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC14
+' AD-14 Activity Diagram Mengubah Produk
+' Use case : UC-14 Mengubah Produk (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-28, FR-29, NFR-23 (SRS Tugas 2)
+title AD-14 Activity Diagram Mengubah Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Ubah pada produk yang dipilih;
+|Sistem|
+:Menampilkan form ubah berisi data produk saat ini;
+|Pemilik|
+:Mengubah data yang diperlukan;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi data produk;
+  if (Data valid dan kode tidak dipakai produk lain?) then (Ya)
+    :Memperbarui data produk di database;
+    :Menampilkan pesan data berhasil diubah;
+  else (Tidak)
+    :Menampilkan pesan kesalahan sesuai kolom;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel produk, data tidak berubah;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC15
+' AD-15 Activity Diagram Menghapus Produk
+' Use case : UC-15 Menghapus Produk (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-31, NFR-06 (SRS Tugas 2)
+title AD-15 Activity Diagram Menghapus Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Hapus pada produk yang dipilih;
+|Sistem|
+:Menampilkan konfirmasi penghapusan;
+|Pemilik|
+if (Konfirmasi hapus?) then (Ya)
+|Sistem|
+  :Menghapus produk dari daftar produk;
+  :Menampilkan pesan data berhasil dihapus;
+else (Tidak)
+  :Kembali ke tabel produk tanpa menghapus;
+endif
+stop
+@enduml
+
+@startuml AD_UC16
+' AD-16 Activity Diagram Menambah Stok
+' Use case : UC-16 Menambah Stok (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-30, FR-33 (SRS Tugas 2)
+title AD-16 Activity Diagram Menambah Stok
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Tambah Stok pada produk;
+|Sistem|
+:Menampilkan form tambah stok;
+|Pemilik|
+:Memasukkan jumlah barang masuk dan menekan Simpan;
+|Sistem|
+if (Jumlah bilangan bulat ≥ 1?) then (Ya)
+  :Menambahkan jumlah ke stok produk;
+  :Memperbarui status stok;
+  :Menampilkan pesan stok berhasil ditambahkan;
+else (Tidak)
+  :Menampilkan pesan kesalahan jumlah;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC17
+' AD-17 Activity Diagram Melihat Laporan
+' Use case : UC-17 Melihat Laporan (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M5 Laporan
+' Kebutuhan: FR-34, FR-36–FR-39 (SRS Tugas 2)
+title AD-17 Activity Diagram Melihat Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Laporan;
+|Sistem|
+:Menetapkan periode laporan hari berjalan;
+:Mengambil data transaksi pada periode;
+if (Ada transaksi?) then (Ya)
+  :Menghitung total pendapatan, jumlah transaksi, dan unit terjual;
+  :Menyusun rincian per produk dan produk terlaris;
+else (Tidak)
+  :Menyiapkan nilai 0 dan keterangan belum ada data;
+endif
+:Menampilkan laporan beserta daftar stok menipis dan habis;
+stop
+@enduml
+
+@startuml AD_UC18
+' AD-18 Activity Diagram Memilih Periode Laporan
+' Use case : UC-18 Memilih Periode Laporan (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M5 Laporan
+' Kebutuhan: FR-34, FR-35 (SRS Tugas 2)
+title AD-18 Activity Diagram Memilih Periode Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih tanggal awal dan tanggal akhir;
+:Menekan tombol Tampilkan;
+|Sistem|
+if (Tanggal awal ≤ tanggal akhir?) then (Ya)
+  :Mengambil data transaksi pada periode;
+  :Menampilkan laporan untuk periode tersebut;
+else (Tidak)
+  :Menampilkan pesan “Tanggal awal tidak boleh melebihi tanggal akhir”;
+  :Tetap menampilkan laporan sebelumnya;
+endif
+stop
+@enduml
+
+@startuml AD_UC19
+' AD-19 Activity Diagram Mengelola Akun Pegawai
+' Use case : UC-19 Mengelola Akun Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-40, FR-45, NFR-21 (SRS Tugas 2)
+title AD-19 Activity Diagram Mengelola Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Kelola Akun Pegawai;
+|Sistem|
+:Mengambil data akun berperan Pegawai;
+if (Akun Pegawai ada?) then (Ya)
+  :Menampilkan tabel akun (nama, username) dan tombol aksi;
+else (Tidak)
+  :Menampilkan pesan “Belum ada akun Pegawai”;
+endif
+|Pemilik|
+:Memilih aksi: tambah akun, reset password, atau hapus akun;
+stop
+@enduml
+
+@startuml AD_UC20
+' AD-20 Activity Diagram Menambah Akun Pegawai
+' Use case : UC-20 Menambah Akun Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-41, FR-42, NFR-08 (SRS Tugas 2)
+title AD-20 Activity Diagram Menambah Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Tambah Akun;
+|Sistem|
+:Menampilkan form tambah akun;
+|Pemilik|
+:Mengisi nama, username, dan password;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi data akun;
+  if (Data lengkap, username unik, password ≥ 8 karakter?) then (Ya)
+    :Menyimpan akun dengan peran Pegawai dan password hash;
+    :Menampilkan pesan akun berhasil ditambahkan;
+  else (Tidak)
+    :Menampilkan pesan kesalahan sesuai kolom;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel akun tanpa menyimpan;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC21
+' AD-21 Activity Diagram Mereset Password Pegawai
+' Use case : UC-21 Mereset Password Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-42, FR-43, NFR-08 (SRS Tugas 2)
+title AD-21 Activity Diagram Mereset Password Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Reset Password pada akun;
+|Sistem|
+:Menampilkan form reset password;
+|Pemilik|
+:Memasukkan password baru;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi password baru;
+  if (Password ≥ 8 karakter?) then (Ya)
+    :Menyimpan password baru dalam bentuk hash;
+    :Menampilkan pesan password berhasil direset;
+  else (Tidak)
+    :Menampilkan pesan kesalahan password;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel akun, password tidak berubah;
+  stop
+endif
+stop
+@enduml
+
+@startuml AD_UC22
+' AD-22 Activity Diagram Menghapus Akun Pegawai
+' Use case : UC-22 Menghapus Akun Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-44, NFR-06 (SRS Tugas 2)
+title AD-22 Activity Diagram Menghapus Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Hapus pada akun Pegawai;
+|Sistem|
+:Menampilkan konfirmasi penghapusan;
+|Pemilik|
+if (Konfirmasi hapus?) then (Ya)
+|Sistem|
+  :Menghapus akun sehingga tidak dapat login;
+  :Menampilkan pesan akun berhasil dihapus;
+else (Tidak)
+  :Kembali ke tabel akun tanpa menghapus;
+endif
+stop
+@enduml
+
+@startuml SD_UC01
+' SD-01 Sequence Diagram Login
+' Dibuat dari : AD-01 (activity diagram) dan UC-01 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : Halaman Login
+' Kebutuhan   : FR-01–FR-03, FR-05–FR-08 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-01 Sequence Diagram Login
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "LoginUI" as UI
+control "AuthController" as C
+entity "Pengguna" as E
+A -> UI : 1. bukaHalamanLogin()
+UI --> A : 2. tampilkanFormLogin()
+A -> UI : 3. inputUsernamePassword(username, password)
+A -> UI : 4. klikMasuk()
+UI -> C : 5. login(username, password)
+C -> E : 6. getByUsername(username)
+E --> C : 7. dataPengguna
+C -> C : 8. verifikasiPassword(password, hash)
+alt data valid, peran Pemilik
+  C -> C : 9. buatSesi(idPengguna, peran, nama)
+  C --> UI : 10. loginBerhasil(Pemilik)
+  UI --> A : 11. tampilkanDashboard()
+else data valid, peran Pegawai
+  C -> C : 9. buatSesi(idPengguna, peran, nama)
+  C --> UI : 10. loginBerhasil(Pegawai)
+  UI --> A : 11. tampilkanKasir()
+else data tidak valid
+  C --> UI : 9. loginGagal()
+  UI --> A : 10. tampilkanPesanError()
+end
+@enduml
+
+@startuml SD_UC02
+' SD-02 Sequence Diagram Logout
+' Dibuat dari : AD-02 (activity diagram) dan UC-02 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : Semua halaman
+' Kebutuhan   : FR-04, NFR-10 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-02 Sequence Diagram Logout
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "NavigasiUI" as UI
+control "AuthController" as C
+boundary "LoginUI" as L
+A -> UI : 1. klikLogout()
+UI -> C : 2. logout()
+C -> C : 3. hapusSesi()
+C -> L : 4. arahkanKeLogin()
+L --> A : 5. tampilkanFormLogin()
+@enduml
+
+@startuml SD_UC03
+' SD-03 Sequence Diagram Melihat Dashboard
+' Dibuat dari : AD-03 (activity diagram) dan UC-03 (use case)
+' Aktor       : Pemilik
+' Menu        : M1 Dashboard
+' Kebutuhan   : FR-09–FR-11 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-03 Sequence Diagram Melihat Dashboard
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "DashboardUI" as UI
+control "DashboardController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+entity "Produk" as E
+A -> UI : 1. pilihMenuDashboard()
+UI -> C : 2. getDataDashboard()
+C -> C : 3. cekHakAkses(Pemilik)
+C -> T : 4. getRingkasanHariIni()
+T --> C : 5. totalPenjualan, jumlahTransaksi
+C -> D : 6. getProdukTerlaris(bulanBerjalan, 5)
+D --> C : 7. daftarTerlaris
+C -> E : 8. getStokMenipis()
+E --> C : 9. daftarStokMenipis
+alt ada transaksi hari ini
+  C --> UI : 10. dataDashboard
+  UI --> A : 11. tampilkanRingkasan()
+else belum ada transaksi
+  C --> UI : 10. dataDashboard (nilai 0)
+  UI --> A : 11. tampilkanKeteranganBelumAdaData()
+end
+@enduml
+
+@startuml SD_UC04
+' SD-04 Sequence Diagram Melakukan Transaksi Penjualan
+' Dibuat dari : AD-04 (activity diagram) dan UC-04 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir
+' Kebutuhan   : FR-13, FR-14, FR-16, FR-18–FR-20 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-04 Sequence Diagram Melakukan Transaksi Penjualan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "KasirUI" as UI
+control "TransaksiController" as C
+entity "Produk" as E
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. pilihMenuKasir()
+UI --> A : 2. tampilkanHalamanKasir()
+loop masih ada barang
+  ref over A, UI : Mencari Produk (SD-05)
+  A -> UI : 3. pilihProduk(idProduk, jumlah)
+  alt jumlah ≤ stok
+    UI -> UI : 4. tambahKeDaftarBelanja(idProduk, jumlah)
+    ref over A, UI : Menghitung Total dan Kembalian (SD-06)
+  else jumlah > stok
+    UI --> A : 4. tampilkanSisaStok()
+  end
+end
+A -> UI : 5. inputUangDibayar(uang)
+ref over A, UI : Menghitung Total dan Kembalian (SD-06)
+A -> UI : 6. klikSimpanTransaksi()
+UI -> C : 7. simpanTransaksi(daftarBelanja, uangDibayar)
+C -> C : 8. cekHakAkses(Pemilik, Pegawai)
+C -> C : 9. validasiTransaksi(daftarBelanja, uangDibayar)
+alt daftar kosong atau uang < total
+  C --> UI : 10. pesanKesalahan
+  UI --> A : 11. tampilkanPesanError()
+else data valid
+  C -> E : 10. cekStok(daftarBelanja)
+  E --> C : 11. statusStok
+  alt stok mencukupi
+    C -> C : 12. getIdPenggunaSesi()
+    C -> T : 13. buatNomorTransaksi(tanggal)
+    T --> C : 14. noTransaksi
+    C -> T : 15. simpan(dataTransaksi)
+    T --> C : 16. idTransaksi
+    C -> D : 17. simpan(idTransaksi, daftarItem)
+    loop setiap item pada daftar belanja
+      C -> E : 18. kurangiStok(idProduk, jumlah)
+    end
+    C --> UI : 19. transaksiTersimpan(idTransaksi)
+    ref over A, C : Menampilkan Struk (SD-07)
+  else stok tidak mencukupi
+    C -> C : 12. batalkanPenyimpanan()
+    C --> UI : 13. pesanSisaStok
+    UI --> A : 14. tampilkanSisaStok()
+  end
+end
+@enduml
+
+@startuml SD_UC05
+' SD-05 Sequence Diagram Mencari Produk
+' Dibuat dari : AD-05 (activity diagram) dan UC-05 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir, M4 Produk & Stok
+' Kebutuhan   : FR-12, FR-32 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-05 Sequence Diagram Mencari Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "KasirUI / ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. inputKataKunci(kataKunci)
+UI -> C : 2. cariProduk(kataKunci)
+C -> E : 3. cariByKodeAtauNama(kataKunci)
+E --> C : 4. hasilPencarian
+alt produk ditemukan
+  C --> UI : 5. daftarProduk
+  UI --> A : 6. tampilkanDaftarProduk()
+else produk tidak ditemukan
+  C --> UI : 5. hasilKosong
+  UI --> A : 6. tampilkanPesanProdukTidakDitemukan()
+end
+@enduml
+
+@startuml SD_UC06
+' SD-06 Sequence Diagram Menghitung Total dan Kembalian
+' Dibuat dari : AD-06 (activity diagram) dan UC-06 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir
+' Kebutuhan   : FR-15, FR-17, NFR-02 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-06 Sequence Diagram Menghitung Total dan Kembalian
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "KasirUI" as UI
+A -> UI : 1. ubahDaftarBelanja()
+UI -> UI : 2. hitungSubtotal()
+UI -> UI : 3. hitungTotal()
+UI --> A : 4. tampilkanTotal()
+A -> UI : 5. inputUangDibayar(uang)
+alt uang ≥ total
+  UI -> UI : 6. hitungKembalian()
+  UI --> A : 7. tampilkanKembalian()
+else uang < total
+  UI --> A : 6. tampilkanPesanUangKurang()
+end
+@enduml
+
+@startuml SD_UC07
+' SD-07 Sequence Diagram Menampilkan Struk
+' Dibuat dari : AD-07 (activity diagram) dan UC-07 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan   : FR-21, FR-24, FR-25 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-07 Sequence Diagram Menampilkan Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "StrukUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. bukaStruk(idTransaksi)
+UI -> C : 2. getStruk(idTransaksi)
+C -> T : 3. getById(idTransaksi)
+T --> C : 4. dataTransaksi
+C -> C : 5. cekAksesTransaksi(dataTransaksi)
+alt Pemilik atau pencatat transaksi
+  C -> D : 6. getByTransaksi(idTransaksi)
+  D --> C : 7. daftarItem
+  C --> UI : 8. dataStruk
+  UI --> A : 9. tampilkanStruk()
+else bukan pencatat (Pegawai lain)
+  C --> UI : 6. aksesDitolak
+  UI --> A : 7. tampilkanPesanAksesDitolak()
+end
+@enduml
+
+@startuml SD_UC08
+' SD-08 Sequence Diagram Mencetak Struk
+' Dibuat dari : AD-08 (activity diagram) dan UC-08 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan   : FR-21 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-08 Sequence Diagram Mencetak Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "StrukUI" as UI
+boundary "DialogCetakBrowser" as B
+A -> UI : 1. klikCetak()
+UI -> B : 2. bukaDialogCetak()
+B --> A : 3. tampilkanDialogCetak()
+alt pengguna mencetak
+  A -> B : 4. pilihPrinterDanCetak()
+  B -> B : 5. kirimKePrinter()
+else pengguna membatalkan
+  A -> B : 4. batalkanCetak()
+  B --> UI : 5. dialogDitutup
+  UI --> A : 6. tampilkanStruk()
+end
+@enduml
+
+@startuml SD_UC09
+' SD-09 Sequence Diagram Melihat Riwayat Transaksi
+' Dibuat dari : AD-09 (activity diagram) dan UC-09 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M3 Riwayat Transaksi
+' Kebutuhan   : FR-22, FR-25, NFR-20 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-09 Sequence Diagram Melihat Riwayat Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "RiwayatTransaksiUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+A -> UI : 1. pilihMenuRiwayatTransaksi()
+UI -> C : 2. getRiwayat()
+C -> C : 3. getPeranSesi()
+alt peran Pemilik
+  C -> T : 4. getSemua()
+  T --> C : 5. daftarTransaksi
+else peran Pegawai
+  C -> C : 4. getIdPenggunaSesi()
+  C -> T : 5. getByPengguna(idPengguna)
+  T --> C : 6. daftarTransaksi
+end
+alt ada transaksi
+  C --> UI : 7. daftarTransaksi
+  UI --> A : 8. tampilkanDaftarTransaksi()
+else belum ada transaksi
+  C --> UI : 7. hasilKosong
+  UI --> A : 8. tampilkanPesanBelumAdaTransaksi()
+end
+@enduml
+
+@startuml SD_UC10
+' SD-10 Sequence Diagram Menyaring Transaksi per Tanggal
+' Dibuat dari : AD-10 (activity diagram) dan UC-10 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M3 Riwayat Transaksi
+' Kebutuhan   : FR-23 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-10 Sequence Diagram Menyaring Transaksi per Tanggal
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "RiwayatTransaksiUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+A -> UI : 1. pilihTanggal(tglAwal, tglAkhir)
+A -> UI : 2. klikTampilkan()
+UI -> C : 3. filterTransaksi(tglAwal, tglAkhir)
+C -> C : 4. validasiPeriode(tglAwal, tglAkhir)
+alt tglAwal ≤ tglAkhir
+  C -> C : 5. getIdPenggunaSesi()
+  C -> T : 6. getByPeriode(tglAwal, tglAkhir, idPengguna)
+  T --> C : 7. daftarTransaksi
+  alt ada transaksi
+    C --> UI : 8. daftarTransaksi
+    UI --> A : 9. tampilkanDaftarTransaksi()
+  else tidak ada transaksi
+    C --> UI : 8. hasilKosong
+    UI --> A : 9. tampilkanPesanTidakAdaTransaksi()
+  end
+else tglAwal > tglAkhir
+  C --> UI : 5. periodeTidakValid
+  UI --> A : 6. tampilkanPesanError()
+end
+@enduml
+
+@startuml SD_UC11
+' SD-11 Sequence Diagram Melihat Detail Transaksi
+' Dibuat dari : AD-11 (activity diagram) dan UC-11 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M3 Riwayat Transaksi
+' Kebutuhan   : FR-24, FR-25 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-11 Sequence Diagram Melihat Detail Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "RiwayatTransaksiUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. pilihTransaksi(idTransaksi)
+UI -> C : 2. getDetail(idTransaksi)
+C -> T : 3. getById(idTransaksi)
+T --> C : 4. dataTransaksi
+C -> C : 5. cekAksesTransaksi(dataTransaksi)
+alt Pemilik atau pencatat transaksi
+  C -> D : 6. getByTransaksi(idTransaksi)
+  D --> C : 7. daftarItem
+  C --> UI : 8. dataDetail
+  UI --> A : 9. tampilkanDetailTransaksi()
+  ref over A, D : Menampilkan Struk (SD-07)
+else bukan pencatat (Pegawai lain)
+  C --> UI : 6. aksesDitolak
+  UI --> A : 7. tampilkanPesanAksesDitolak()
+end
+@enduml
+
+@startuml SD_UC12
+' SD-12 Sequence Diagram Mengelola Produk & Stok
+' Dibuat dari : AD-12 (activity diagram) dan UC-12 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-26, FR-33, NFR-19, NFR-26 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-12 Sequence Diagram Mengelola Produk & Stok
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. pilihMenuProdukStok()
+UI -> C : 2. getDaftarProduk(kataKunci = "")
+C -> C : 3. cekHakAkses(Pemilik)
+C -> E : 4. getSemua()
+E --> C : 5. daftarProduk
+alt data produk ada
+  C -> C : 6. tentukanStatusStok()
+  C --> UI : 7. daftarProduk
+  UI --> A : 8. tampilkanTabelProduk()
+else data produk kosong
+  C --> UI : 6. hasilKosong
+  UI --> A : 7. tampilkanPesanBelumAdaProduk()
+end
+@enduml
+
+@startuml SD_UC13
+' SD-13 Sequence Diagram Menambah Produk
+' Dibuat dari : AD-13 (activity diagram) dan UC-13 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-27, FR-28 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-13 Sequence Diagram Menambah Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. klikTambahProduk()
+UI --> A : 2. tampilkanFormTambahProduk()
+A -> UI : 3. isiDataProduk(data)
+alt Simpan
+  A -> UI : 4. klikSimpan()
+  UI -> C : 5. tambahProduk(data)
+  C -> C : 6. cekHakAkses(Pemilik)
+  C -> C : 7. validasiData(data)
+  C -> E : 8. cekKodeUnik(kode, null)
+  E --> C : 9. hasilCek
+  alt data valid
+    C -> E : 10. simpan(data)
+    E --> C : 11. berhasil
+    C --> UI : 12. pesanBerhasil
+    UI --> A : 13. tampilkanPesanBerhasil()
+  else data tidak valid
+    C --> UI : 10. pesanKesalahan
+    UI --> A : 11. tampilkanPesanKesalahan()
+  end
+else Batal
+  A -> UI : 4. klikBatal()
+  UI --> A : 5. tampilkanTabelProduk()
+end
+@enduml
+
+@startuml SD_UC14
+' SD-14 Sequence Diagram Mengubah Produk
+' Dibuat dari : AD-14 (activity diagram) dan UC-14 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-28, FR-29, NFR-23 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-14 Sequence Diagram Mengubah Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. klikUbah(idProduk)
+UI -> C : 2. getProduk(idProduk)
+C -> E : 3. getById(idProduk)
+E --> C : 4. dataProduk
+C --> UI : 5. dataProduk
+UI --> A : 6. tampilkanFormUbahProduk()
+A -> UI : 7. ubahDataProduk(data)
+alt Simpan
+  A -> UI : 8. klikSimpan()
+  UI -> C : 9. ubahProduk(idProduk, data)
+  C -> C : 10. cekHakAkses(Pemilik)
+  C -> C : 11. validasiData(data)
+  C -> E : 12. cekKodeUnik(kode, idProduk)
+  E --> C : 13. hasilCek
+  alt data valid
+    C -> E : 14. update(idProduk, data)
+    E --> C : 15. berhasil
+    C --> UI : 16. pesanBerhasil
+    UI --> A : 17. tampilkanPesanBerhasil()
+  else data tidak valid
+    C --> UI : 14. pesanKesalahan
+    UI --> A : 15. tampilkanPesanKesalahan()
+  end
+else Batal
+  A -> UI : 8. klikBatal()
+  UI --> A : 9. tampilkanTabelProduk()
+end
+@enduml
+
+@startuml SD_UC15
+' SD-15 Sequence Diagram Menghapus Produk
+' Dibuat dari : AD-15 (activity diagram) dan UC-15 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-31, NFR-06 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-15 Sequence Diagram Menghapus Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. klikHapus(idProduk)
+UI --> A : 2. tampilkanKonfirmasiHapus()
+alt konfirmasi
+  A -> UI : 3. konfirmasiHapus()
+  UI -> C : 4. hapusProduk(idProduk)
+  C -> C : 5. cekHakAkses(Pemilik)
+  C -> E : 6. hapus(idProduk)
+  E --> C : 7. berhasil
+  C --> UI : 8. pesanBerhasil
+  UI --> A : 9. tampilkanPesanBerhasil()
+else batal
+  A -> UI : 3. batalHapus()
+  UI --> A : 4. tampilkanTabelProduk()
+end
+@enduml
+
+@startuml SD_UC16
+' SD-16 Sequence Diagram Menambah Stok
+' Dibuat dari : AD-16 (activity diagram) dan UC-16 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-30, FR-33 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-16 Sequence Diagram Menambah Stok
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. klikTambahStok(idProduk)
+UI --> A : 2. tampilkanFormTambahStok()
+A -> UI : 3. inputJumlah(jumlah)
+A -> UI : 4. klikSimpan()
+UI -> C : 5. tambahStok(idProduk, jumlah)
+C -> C : 6. cekHakAkses(Pemilik)
+C -> C : 7. validasiJumlah(jumlah)
+alt jumlah ≥ 1
+  C -> E : 8. tambahStok(idProduk, jumlah)
+  E --> C : 9. berhasil
+  C --> UI : 10. pesanBerhasil
+  UI --> A : 11. tampilkanPesanBerhasil()
+else jumlah tidak valid
+  C --> UI : 8. pesanKesalahan
+  UI --> A : 9. tampilkanPesanKesalahan()
+end
+@enduml
+
+@startuml SD_UC17
+' SD-17 Sequence Diagram Melihat Laporan
+' Dibuat dari : AD-17 (activity diagram) dan UC-17 (use case)
+' Aktor       : Pemilik
+' Menu        : M5 Laporan
+' Kebutuhan   : FR-34, FR-36–FR-39 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-17 Sequence Diagram Melihat Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "LaporanUI" as UI
+control "LaporanController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+entity "Produk" as E
+A -> UI : 1. pilihMenuLaporan()
+UI -> C : 2. getLaporan(hariIni, hariIni)
+C -> C : 3. cekHakAkses(Pemilik)
+C -> T : 4. getRingkasan(periode)
+T --> C : 5. ringkasanPeriode
+alt ada transaksi
+  C -> D : 6. getPenjualanPerProduk(periode)
+  D --> C : 7. rincianDanTerlaris
+else tidak ada transaksi
+  C -> C : 6. siapkanNilaiNol()
+end
+C -> E : 8. getStokMenipis()
+E --> C : 9. daftarStokMenipis
+C --> UI : 10. dataLaporan
+UI --> A : 11. tampilkanLaporan()
+@enduml
+
+@startuml SD_UC18
+' SD-18 Sequence Diagram Memilih Periode Laporan
+' Dibuat dari : AD-18 (activity diagram) dan UC-18 (use case)
+' Aktor       : Pemilik
+' Menu        : M5 Laporan
+' Kebutuhan   : FR-34, FR-35 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-18 Sequence Diagram Memilih Periode Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "LaporanUI" as UI
+control "LaporanController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. pilihTanggal(tglAwal, tglAkhir)
+A -> UI : 2. klikTampilkan()
+UI -> C : 3. getLaporan(tglAwal, tglAkhir)
+C -> C : 4. validasiPeriode(tglAwal, tglAkhir)
+alt tglAwal ≤ tglAkhir
+  C -> T : 5. getRingkasan(periode)
+  T --> C : 6. ringkasanPeriode
+  C -> D : 7. getPenjualanPerProduk(periode)
+  D --> C : 8. rincianDanTerlaris
+  C --> UI : 9. dataLaporan
+  UI --> A : 10. tampilkanLaporan()
+else tglAwal > tglAkhir
+  C --> UI : 5. periodeTidakValid
+  UI --> A : 6. tampilkanPesanError()
+end
+@enduml
+
+@startuml SD_UC19
+' SD-19 Sequence Diagram Mengelola Akun Pegawai
+' Dibuat dari : AD-19 (activity diagram) dan UC-19 (use case)
+' Aktor       : Pemilik
+' Menu        : M6 Kelola Akun Pegawai
+' Kebutuhan   : FR-40, FR-45, NFR-21 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-19 Sequence Diagram Mengelola Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "AkunPegawaiUI" as UI
+control "AkunController" as C
+entity "Pengguna" as E
+A -> UI : 1. pilihMenuKelolaAkunPegawai()
+UI -> C : 2. getDaftarPegawai()
+C -> C : 3. cekHakAkses(Pemilik)
+C -> E : 4. getByPeran("Pegawai")
+E --> C : 5. daftarAkun
+alt akun Pegawai ada
+  C --> UI : 6. daftarAkun
+  UI --> A : 7. tampilkanTabelAkun()
+else belum ada akun
+  C --> UI : 6. hasilKosong
+  UI --> A : 7. tampilkanPesanBelumAdaAkun()
+end
+@enduml
+
+@startuml SD_UC20
+' SD-20 Sequence Diagram Menambah Akun Pegawai
+' Dibuat dari : AD-20 (activity diagram) dan UC-20 (use case)
+' Aktor       : Pemilik
+' Menu        : M6 Kelola Akun Pegawai
+' Kebutuhan   : FR-41, FR-42, NFR-08 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-20 Sequence Diagram Menambah Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "AkunPegawaiUI" as UI
+control "AkunController" as C
+entity "Pengguna" as E
+A -> UI : 1. klikTambahAkun()
+UI --> A : 2. tampilkanFormTambahAkun()
+A -> UI : 3. isiDataAkun(nama, username, password)
+alt Simpan
+  A -> UI : 4. klikSimpan()
+  UI -> C : 5. tambahAkun(data)
+  C -> C : 6. cekHakAkses(Pemilik)
+  C -> C : 7. validasiData(data)
+  C -> E : 8. cekUsernameUnik(username)
+  E --> C : 9. hasilCek
+  alt data valid
+    C -> C : 10. hashPassword(password)
+    C -> E : 11. simpan(nama, username, hash, "Pegawai")
+    E --> C : 12. berhasil
+    C --> UI : 13. pesanBerhasil
+    UI --> A : 14. tampilkanPesanBerhasil()
+  else data tidak valid
+    C --> UI : 10. pesanKesalahan
+    UI --> A : 11. tampilkanPesanKesalahan()
+  end
+else Batal
+  A -> UI : 4. klikBatal()
+  UI --> A : 5. tampilkanTabelAkun()
+end
+@enduml
+
+@startuml SD_UC21
+' SD-21 Sequence Diagram Mereset Password Pegawai
+' Dibuat dari : AD-21 (activity diagram) dan UC-21 (use case)
+' Aktor       : Pemilik
+' Menu        : M6 Kelola Akun Pegawai
+' Kebutuhan   : FR-42, FR-43, NFR-08 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-21 Sequence Diagram Mereset Password Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "AkunPegawaiUI" as UI
+control "AkunController" as C
+entity "Pengguna" as E
+A -> UI : 1. klikResetPassword(idPengguna)
+UI --> A : 2. tampilkanFormResetPassword()
+A -> UI : 3. inputPasswordBaru(password)
+alt Simpan
+  A -> UI : 4. klikSimpan()
+  UI -> C : 5. resetPassword(idPengguna, password)
+  C -> C : 6. cekHakAkses(Pemilik)
+  C -> C : 7. validasiPassword(password)
+  alt password ≥ 8 karakter
+    C -> C : 8. hashPassword(password)
+    C -> E : 9. updatePassword(idPengguna, hash)
+    E --> C : 10. berhasil
+    C --> UI : 11. pesanBerhasil
+    UI --> A : 12. tampilkanPesanBerhasil()
+  else password tidak valid
+    C --> UI : 8. pesanKesalahan
+    UI --> A : 9. tampilkanPesanKesalahan()
+  end
+else Batal
+  A -> UI : 4. klikBatal()
+  UI --> A : 5. tampilkanTabelAkun()
+end
+@enduml
+
+@startuml SD_UC22
+' SD-22 Sequence Diagram Menghapus Akun Pegawai
+' Dibuat dari : AD-22 (activity diagram) dan UC-22 (use case)
+' Aktor       : Pemilik
+' Menu        : M6 Kelola Akun Pegawai
+' Kebutuhan   : FR-44, NFR-06 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-22 Sequence Diagram Menghapus Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "AkunPegawaiUI" as UI
+control "AkunController" as C
+entity "Pengguna" as E
+A -> UI : 1. klikHapus(idPengguna)
+UI --> A : 2. tampilkanKonfirmasiHapus()
+alt konfirmasi
+  A -> UI : 3. konfirmasiHapus()
+  UI -> C : 4. hapusAkun(idPengguna)
+  C -> C : 5. cekHakAkses(Pemilik)
+  C -> E : 6. hapus(idPengguna)
+  E --> C : 7. berhasil
+  C --> UI : 8. pesanBerhasil
+  UI --> A : 9. tampilkanPesanBerhasil()
+else batal
+  A -> UI : 3. batalHapus()
+  UI --> A : 4. tampilkanTabelAkun()
+end
+@enduml

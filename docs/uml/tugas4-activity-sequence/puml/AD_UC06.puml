@@ -1,0 +1,32 @@
+@startuml AD_UC06
+' AD-06 Activity Diagram Menghitung Total dan Kembalian
+' Use case : UC-06 Menghitung Total dan Kembalian (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir
+' Kebutuhan: FR-15, FR-17, NFR-02 (SRS Tugas 2)
+title AD-06 Activity Diagram Menghitung Total dan Kembalian
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Menambah atau mengubah item pada daftar belanja;
+|Sistem|
+:Menghitung subtotal setiap item (harga jual × jumlah);
+:Menjumlahkan seluruh subtotal menjadi total belanja;
+:Menampilkan total belanja;
+|Pemilik, Pegawai|
+:Memasukkan uang yang dibayar;
+|Sistem|
+if (Uang dibayar ≥ total?) then (Ya)
+  :Menghitung kembalian (uang dibayar − total);
+  :Menampilkan kembalian dalam format Rupiah;
+else (Tidak)
+  :Menampilkan pesan uang dibayar kurang dari total belanja;
+endif
+stop
+@enduml

@@ -1,0 +1,352 @@
+SYNTAX STATE MACHINE DIAGRAM (PlantUML)
+Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web - Warung Madura Berkah Bersama
+Tugas 5 Rekayasa Perangkat Lunak
+
+======================================================================
+SM01_Sistem_Sesi_Pengguna.puml
+======================================================================
+@startuml SM01_Sistem_Sesi_Pengguna
+' =====================================================================
+' SM-01  State Machine Diagram Sistem (Objek: Sesi Pengguna)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Sumber : UC-01 s.d. UC-22 (Tugas 3), AD/SD-01, 02, 03, 04, 09, 12, 17, 19 (Tugas 4),
+'          FR-01 s.d. FR-08, NFR-10, NFR-19 s.d. NFR-21 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-01\nAPLIKASI KASIR DAN MANAJEMEN STOK WARUNG
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Sesi Pengguna" as OBJ {
+
+  ' ---------- State tunggal ----------
+  state "Belum Login" as BL #FFF4D6
+  BL : Halaman Login ditampilkan;
+  BL : menu belum dapat diakses
+
+  state "Memverifikasi Akun" as VA #EFE6F7
+  VA : Sistem mencocokkan username dan
+  VA : password dengan database
+
+  ' ---------- Pseudostate choice: pilihan menu Pemilik ----------
+  state CP <<choice>>
+
+  ' ---------- Composite state: Login sebagai Pemilik (M1-M6) ----------
+  state "Login sebagai Pemilik" as PML #E3EEFB {
+    state "Dashboard (M1)" as P1 #E3EEFB
+    P1 : Ringkasan penjualan hari ini,
+    P1 : produk terlaris, dan stok menipis
+    state "Kasir (M2)" as P2 #E3EEFB
+    P2 : Mencatat transaksi penjualan
+    state "Riwayat Transaksi (M3)" as P3 #E3EEFB
+    P3 : Menampilkan seluruh transaksi
+    state "Produk & Stok (M4)" as P4 #E3EEFB
+    P4 : Mengelola produk dan stok
+    state "Laporan (M5)" as P5 #E3EEFB
+    P5 : Laporan penjualan per periode
+    state "Kelola Akun Pegawai (M6)" as P6 #E3EEFB
+    P6 : Mengelola akun Pegawai
+
+    ' [T7] masuk composite -> Dashboard (UC-01, UC-03)
+    [*] --> P1 : / tampilkan Dashboard
+  }
+
+  ' ---------- Composite state: Login sebagai Pegawai (M2, M3) ----------
+  state "Login sebagai Pegawai" as PGW #E6F4E1 {
+    state "Kasir (M2)" as G1 #E6F4E1
+    G1 : Mencatat transaksi penjualan
+    state "Riwayat Transaksi (M3)" as G2 #E6F4E1
+    G2 : Hanya transaksi yang dicatat
+    G2 : akun sendiri
+
+    ' [T15] masuk composite -> Kasir (UC-01, FR-06)
+    [*] --> G1 : / tampilkan Kasir
+    ' [T16] (UC-09, NFR-20)
+    G1 --> G2 : pilih menu\nRiwayat Transaksi
+    ' [T17] (UC-04)
+    G2 --> G1 : pilih menu Kasir
+  }
+
+  note right of PML
+    Sesi aktif dengan hak akses M1–M6
+  end note
+
+  note right of PGW
+    Sesi aktif dengan hak akses M2 dan M3 (milik sendiri)
+    ----
+    <i>internal transition</i> [T18] (UC-01 A.4, FR-07):
+    buka halaman Pemilik via URL / tampilkan akses ditolak
+  end note
+
+  state F0 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-01)
+  [*] --> BL : buka aplikasi
+  ' [T2] (UC-01, FR-01)
+  BL -right-> VA : klik “Masuk”
+  ' [T3] (UC-01 A.3, FR-08)
+  BL --> BL : buka URL halaman lain\n/ arahkan ke Login
+  ' [T4] (UC-01 A.1-A.2, FR-03)
+  VA --> BL : [data tidak valid]\n/ tampilkan pesan error
+  ' [T5] (UC-01, FR-02, FR-05)
+  VA --> PML : [valid, peran = Pemilik]\n/ buat sesi
+  ' [T6] (UC-01, FR-02, FR-06)
+  VA --> PGW : [valid, peran = Pegawai]\n/ buat sesi
+  ' [T8] (NFR-19) berlaku dari state mana pun di dalam PML
+  PML --> CP : pilih menu\npada navigasi
+  ' [T9] (UC-03, FR-09 s.d. FR-11)
+  CP --> P1 : [Dashboard]
+  ' [T10] (UC-04)
+  CP --> P2 : [Kasir]
+  ' [T11] (UC-09)
+  CP --> P3 : [Riwayat Transaksi]
+  ' [T12] (UC-12)
+  CP --> P4 : [Produk & Stok]
+  ' [T13] (UC-17)
+  CP --> P5 : [Laporan]
+  ' [T14] (UC-19)
+  CP --> P6 : [Kelola Akun Pegawai]
+  ' [T19] (UC-02, FR-04, NFR-10)
+  PML --> BL : klik Logout atau\n[tidak aktif 30 menit]\n/ hapus sesi
+  ' [T20] (UC-02, FR-04, NFR-10)
+  PGW --> BL : klik Logout atau\n[tidak aktif 30 menit]\n/ hapus sesi
+  ' [T21]
+  BL --> F0 : tutup aplikasi
+}
+@enduml
+
+
+======================================================================
+SM02_Objek_Transaksi.puml
+======================================================================
+@startuml SM02_Objek_Transaksi
+' =====================================================================
+' SM-02  State Machine Diagram Objek Transaksi (Menu M2 Kasir)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Sumber : UC-04 s.d. UC-08 (Tugas 3), AD/SD-04 s.d. SD-08 (Tugas 4),
+'          FR-12 s.d. FR-21, NFR-04, NFR-05, NFR-13, NFR-22 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-02\nOBJEK TRANSAKSI (MENU KASIR)
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Transaksi" as OBJ {
+
+  ' ---------- Composite state: daftar belanja belum masuk database ----------
+  state "Belum Disimpan" as BD #FFF4D6 {
+    state "Daftar Belanja Kosong" as K1 #FFF4D6
+    K1 : Halaman Kasir baru dibuka atau
+    K1 : semua item dihapus
+    state "Daftar Belanja Terisi" as K2 #E3EEFB
+    K2 : Minimal satu item; subtotal dan
+    K2 : total belanja dihitung
+    state "Pembayaran Valid" as K3 #EFE6F7
+    K3 : Uang dibayar ≥ total belanja;
+    K3 : kembalian ditampilkan
+
+    ' [T2] masuk composite -> daftar kosong (UC-04)
+    [*] --> K1 : / siapkan daftar belanja kosong
+    ' [T3] (UC-04, UC-05, UC-06, FR-12 s.d. FR-15)
+    K1 --> K2 : tambah produk [jumlah ≤ stok]\n/ hitung subtotal & total
+    ' [T4] (UC-04 A.1-A.2, FR-16)
+    K1 --> K1 : tambah produk [jumlah > stok]\natau klik Simpan / tolak
+    ' [T5] (UC-04 A.1, A.3, UC-06 A.1, FR-15 s.d. FR-17)
+    K2 --> K2 : ubah item / input uang\n[uang < total] / hitung ulang\natau tampilkan pesan
+    ' [T6] (UC-04)
+    K2 --> K1 : hapus item\n[item terakhir]
+    ' [T7] (UC-06, FR-17)
+    K2 --> K3 : input uang\n[uang ≥ total]\n/ hitung kembalian
+    ' [T8] (UC-06 A.1)
+    K3 --> K2 : ubah item / uang\n[uang < total]
+    ' [T9] (UC-04)
+    K3 --> K1 : hapus item\n[item terakhir]
+    ' [T10] (UC-06)
+    K3 --> K3 : ubah item / uang [uang ≥ total]\n/ hitung ulang kembalian
+  }
+
+  note right of BD
+    Daftar belanja masih di halaman Kasir
+    (belum masuk database)
+  end note
+
+  state "Transaksi Tersimpan" as K4 #E6F4E1
+  K4 : Transaksi dan detail tersimpan,
+  K4 : stok berkurang, struk ditampilkan
+
+  state F1 <<end>>
+  state F2 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-04)
+  [*] --> BD : pilih menu Kasir
+  ' [T11] (UC-04, UC-07, FR-18 s.d. FR-21, NFR-13)
+  K3 --> K4 : klik Simpan Transaksi [stok cukup]\n/ simpan transaksi, kurangi stok
+  ' [T12] (UC-04 A.4, NFR-05)
+  K3 --> K2 : klik Simpan [stok tidak cukup]\n/ batalkan, tampilkan sisa stok
+  ' [T13] (UC-04 post-condition gagal) berlaku dari state mana pun di dalam BD
+  BD --> F1 : tinggalkan halaman Kasir\n/ daftar belanja tidak disimpan
+  ' [T14] (UC-08)
+  K4 --> K4 : klik Cetak / cetak struk
+  ' [T15] (NFR-22)
+  K4 --> F2 : transaksi selesai\n(tidak dapat diubah)
+}
+@enduml
+
+
+======================================================================
+SM03_Objek_Produk.puml
+======================================================================
+@startuml SM03_Objek_Produk
+' =====================================================================
+' SM-03  State Machine Diagram Objek Produk (Status Stok)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Sumber : UC-03, UC-04, UC-12 s.d. UC-17 (Tugas 3), AD/SD-12 s.d. SD-16 (Tugas 4),
+'          FR-11, FR-20, FR-26 s.d. FR-31, FR-33, FR-39, NFR-06, NFR-23, NFR-26 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-03\nOBJEK PRODUK (STATUS STOK)
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Produk" as OBJ {
+
+  state "Draf Produk" as D0 #FFF4D6
+  D0 : Pemilik mengisi form tambah produk
+
+  ' ---------- Pseudostate choice: menentukan status stok ----------
+  state CS <<choice>>
+  note left of CS : cek stok\n(tentukanStatusStok)
+
+  ' ---------- Composite state: produk terdaftar ----------
+  state "Terdaftar (Dapat Dijual)" as TD #E3EEFB {
+    state "Tersedia" as A #E6F4E1
+    A : stok > stok minimum
+    state "Menipis" as B #FDEBDD
+    B : 0 < stok ≤ stok minimum;
+    B : tampil pada daftar stok menipis
+    state "Habis" as C #FBE3E1
+    C : stok = 0; tampil pada daftar
+    C : stok habis; tidak dapat dijual
+  }
+
+  note right of TD
+    Tampil di tabel produk dan dapat dicari di Kasir
+    ----
+    <i>internal transition</i> [T9] (UC-14, FR-29, NFR-23):
+    ubah data produk [valid] / perbarui data
+  end note
+
+  state "Produk Dihapus" as X #F1F2F4
+  X : Tidak tampil di tabel produk dan Kasir;
+  X : tetap tercatat pada riwayat dan laporan
+
+  state F1 <<end>>
+  state F2 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-13)
+  [*] --> D0 : klik Tambah Produk
+  ' [T2] (UC-13 A.1, FR-28)
+  D0 --> D0 : klik Simpan [data tidak valid]\n/ tampilkan pesan kesalahan
+  ' [T3] (UC-13 A.2)
+  D0 --> F1 : klik Batal
+  ' [T4] (UC-13, FR-27, FR-28)
+  D0 --> CS : klik Simpan [data valid]\n/ simpan produk
+  ' [T5] (UC-12, FR-33)
+  CS --> A : [stok > minimum]
+  ' [T6] (UC-12, FR-33, FR-11)
+  CS --> B : [0 < stok ≤ minimum]
+  ' [T7] (UC-12, FR-33, FR-11)
+  CS --> C : [stok = 0]
+  ' [T8] (UC-04, UC-14, UC-16; FR-20, FR-29, FR-30) berlaku dari Tersedia, Menipis, maupun Habis
+  TD --> CS : stok / stok minimum berubah\n/ tentukan ulang status
+  ' [T10] (UC-15, FR-31, NFR-06)
+  TD --> X : klik Hapus [dikonfirmasi]\n/ hapus dari daftar produk
+  ' [T11] (UC-15, NFR-06)
+  X --> F2
+}
+@enduml
+
+
+======================================================================
+SM04_Objek_Akun_Pegawai.puml
+======================================================================
+@startuml SM04_Objek_Akun_Pegawai
+' =====================================================================
+' SM-04  State Machine Diagram Objek Akun Pegawai (Menu M6 Kelola Akun Pegawai)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Sumber : UC-01, UC-19 s.d. UC-22 (Tugas 3), AD/SD-01, SD-19 s.d. SD-22 (Tugas 4),
+'          FR-01, FR-40 s.d. FR-45, NFR-06, NFR-08 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-04\nOBJEK AKUN PEGAWAI
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Akun Pegawai (Pengguna berperan Pegawai)" as OBJ {
+
+  state "Draf Akun" as D0 #FFF4D6
+  D0 : Pemilik mengisi nama, username,
+  D0 : dan password
+
+  state "Aktif" as AK #E3EEFB
+  AK : Akun berperan Pegawai;
+  AK : dapat digunakan untuk login
+  AK : <i>login [password benar] / buat sesi</i>
+
+  state "Akun Dihapus" as X #FBE3E1
+  X : Tidak dapat login; nama pencatat
+  X : tetap tampil pada riwayat transaksi
+
+  state F1 <<end>>
+  state F2 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-20)
+  [*] --> D0 : klik Tambah Akun
+  ' [T2] (UC-20 A.1, FR-42)
+  D0 --> D0 : klik Simpan [data tidak valid]\n/ tampilkan pesan kesalahan
+  ' [T3] (UC-20 A.2)
+  D0 --> F1 : klik Batal
+  ' [T4] (UC-20, FR-41, FR-42, NFR-08)
+  D0 -right-> AK : klik Simpan [data valid]\n/ simpan akun, hash password
+  ' [T5] (UC-21, FR-43, NFR-08)
+  AK --> AK : reset password [≥ 8 karakter]\n/ simpan hash baru
+  ' [T6] (UC-21 A.1)
+  AK --> AK : reset password [< 8 karakter]\n/ tampilkan pesan kesalahan
+  ' [T7] internal transition (UC-01, FR-01, FR-02): ditulis di dalam state AK
+  ' [T8] (UC-22, FR-44)
+  AK -right-> X : klik Hapus [dikonfirmasi]\n/ hapus akun
+  ' [T9] (UC-22, NFR-06)
+  X --> F2
+}
+@enduml
+
+

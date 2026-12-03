@@ -1,0 +1,28 @@
+@startuml AD_UC11
+' AD-11 Activity Diagram Melihat Detail Transaksi
+' Use case : UC-11 Melihat Detail Transaksi (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M3 Riwayat Transaksi
+' Kebutuhan: FR-24, FR-25 (SRS Tugas 2)
+title AD-11 Activity Diagram Melihat Detail Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih salah satu transaksi pada daftar riwayat;
+|Sistem|
+:Memeriksa hak akses terhadap transaksi;
+if (Pemilik atau pencatat transaksi?) then (Ya)
+  :Mengambil data transaksi dan daftar item;
+  :Menampilkan detail transaksi dan struk (UC-07);
+else (Tidak)
+  :Menampilkan pesan akses ditolak;
+  stop
+endif
+stop
+@enduml

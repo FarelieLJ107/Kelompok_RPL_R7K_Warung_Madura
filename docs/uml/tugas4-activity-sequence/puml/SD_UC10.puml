@@ -1,0 +1,36 @@
+@startuml SD_UC10
+' SD-10 Sequence Diagram Menyaring Transaksi per Tanggal
+' Dibuat dari : AD-10 (activity diagram) dan UC-10 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M3 Riwayat Transaksi
+' Kebutuhan   : FR-23 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-10 Sequence Diagram Menyaring Transaksi per Tanggal
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "RiwayatTransaksiUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+A -> UI : 1. pilihTanggal(tglAwal, tglAkhir)
+A -> UI : 2. klikTampilkan()
+UI -> C : 3. filterTransaksi(tglAwal, tglAkhir)
+C -> C : 4. validasiPeriode(tglAwal, tglAkhir)
+alt tglAwal ≤ tglAkhir
+  C -> C : 5. getIdPenggunaSesi()
+  C -> T : 6. getByPeriode(tglAwal, tglAkhir, idPengguna)
+  T --> C : 7. daftarTransaksi
+  alt ada transaksi
+    C --> UI : 8. daftarTransaksi
+    UI --> A : 9. tampilkanDaftarTransaksi()
+  else tidak ada transaksi
+    C --> UI : 8. hasilKosong
+    UI --> A : 9. tampilkanPesanTidakAdaTransaksi()
+  end
+else tglAwal > tglAkhir
+  C --> UI : 5. periodeTidakValid
+  UI --> A : 6. tampilkanPesanError()
+end
+@enduml

@@ -1,0 +1,127 @@
+@startuml CD01_Kelas_Entitas
+' ==================================================================
+' CD-01 Class Diagram Kelas Entitas (Database)
+' Proyek : Aplikasi Kasir dan Manajemen Stok Warung (Warung Madura Berkah Bersama)
+' Sumber : SD-01..SD-22 (Tugas 4), SM-02..SM-04 (Tugas 5), FR-01..FR-45 (SRS Tugas 2)
+' Tools  : PlantUML (plantuml.com/plantuml atau ekstensi PlantUML VS Code)
+' ==================================================================
+
+title Class Diagram CD-01 – Kelas Entitas (Database)\nAplikasi Kasir dan Manajemen Stok Warung
+
+' ---------- Pengaturan tampilan ----------
+skinparam shadowing false
+skinparam defaultFontName Arial
+' visibility ditulis sebagai simbol + - # (bukan ikon)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 70
+' sembunyikan ikon huruf C pada kepala kelas
+hide circle
+
+' ---------- Kelas Pengguna (Pengguna & Hak Akses) -> tabel pengguna ----------
+class Pengguna #FFF4D6 {
+  - id_pengguna : int (PK)
+  - nama : string
+  - username : string (unique)
+  - password : string (hash)
+  - peran : string (Pemilik | Pegawai)
+  - dihapus_pada : datetime (nullable)
+  --
+  + getByUsername(username) : Pengguna
+  + getByPeran(peran) : List<Pengguna>
+  + cekUsernameUnik(username) : bool
+  + simpan(nama, username, hash, peran) : bool
+  + updatePassword(idPengguna, hash) : bool
+  + hapus(idPengguna) : bool
+}
+
+' ---------- Kelas Transaksi (Kelas Utama) -> tabel transaksi ----------
+class Transaksi #E6F4E1 {
+  - id_transaksi : int (PK)
+  - no_transaksi : string (unique)
+  - id_pengguna : int (FK)
+  - waktu_transaksi : datetime
+  - total_belanja : int
+  - uang_dibayar : int
+  - kembalian : int
+  --
+  + simpan(dataTransaksi) : int
+  + getById(idTransaksi) : Transaksi
+  + getSemua() : List<Transaksi>
+  + getByPengguna(idPengguna) : List<Transaksi>
+  + getByPeriode(tglAwal, tglAkhir, idPengguna) : List<Transaksi>
+  + getRingkasanHariIni() : array
+  + getRingkasan(periode) : array
+}
+
+' ---------- Kelas DetailTransaksi (Kelas Utama) -> tabel detail_transaksi ----------
+class DetailTransaksi #E6F4E1 {
+  - id_detail : int (PK)
+  - id_transaksi : int (FK)
+  - id_produk : int (FK)
+  - harga_jual : int
+  - jumlah : int
+  - subtotal : int
+  --
+  + simpan(idTransaksi, daftarItem) : bool
+  + getByTransaksi(idTransaksi) : List<DetailTransaksi>
+  + getProdukTerlaris(periode, batas) : array
+  + getPenjualanPerProduk(periode) : array
+}
+
+' ---------- Kelas Produk (Master Data) -> tabel produk ----------
+class Produk #E3EEFB {
+  - id_produk : int (PK)
+  - kode_produk : string (unique)
+  - nama_produk : string
+  - satuan : string
+  - harga_jual : int
+  - stok : int
+  - stok_minimum : int
+  - dihapus_pada : datetime (nullable)
+  - /status_stok : string (derived)
+  --
+  + getSemua() : List<Produk>
+  + getById(idProduk) : Produk
+  + cariByKodeAtauNama(kataKunci) : List<Produk>
+  + cekKodeUnik(kode, idProduk) : bool
+  + simpan(data) : bool
+  + update(idProduk, data) : bool
+  + hapus(idProduk) : bool
+  + tambahStok(idProduk, jumlah) : bool
+  + kurangiStok(idProduk, jumlah) : bool
+  + cekStok(daftarBelanja) : array
+  + getStokMenipis() : List<Produk>
+}
+
+' ---------- Relasi dan multiplicity ----------
+' Asosiasi  : garis lurus  (--)
+' Komposisi : belah ketupat hitam di sisi keseluruhan (*--)
+Pengguna "1" -right- "0..*" Transaksi : mencatat >
+Transaksi "1" *-down- "1..*" DetailTransaksi : terdiri dari >
+Produk "1" -right- "0..*" DetailTransaksi : dijual dalam >
+' garis tersembunyi hanya untuk mengatur posisi (bukan relasi)
+Pengguna -[hidden]down- Produk
+
+' ---------- Keterangan (meniru kotak KETERANGAN pada slide) ----------
+legend bottom left
+  **KETERANGAN**
+  <color:#E6F4E1>████</color> Kelas Utama (Transaksi)
+  <color:#E3EEFB>████</color> Master Data
+  <color:#FFF4D6>████</color> Pengguna & Hak Akses
+  
+  **KETERANGAN RELASI**
+  ——————   Asosiasi
+  ◆—————   Komposisi (bagian tidak dapat berdiri sendiri)
+  1 / 0..* / 1..*   Satu / Nol atau banyak / Satu atau banyak
+  - / + / /           private / public / atribut turunan (derived)
+  
+  **CATATAN**
+  • 1 pengguna dapat mencatat banyak transaksi; 1 transaksi dicatat oleh 1 pengguna (FR-19, FR-25).
+  • 1 transaksi terdiri dari minimal 1 detail transaksi; detail tidak berdiri sendiri tanpa transaksinya (FR-18, FR-19).
+  • 1 produk dapat dijual dalam banyak detail transaksi; 1 detail transaksi hanya untuk 1 produk (FR-19, FR-37).
+  • /status_stok dihitung, tidak disimpan: Habis jika stok = 0, Menipis jika stok ≤ stok_minimum, selain itu Tersedia (FR-33, SM-03).
+  • dihapus_pada terisi berarti data dihapus (soft delete); riwayat transaksi tetap utuh (FR-05, FR-31, FR-44, NFR-06).
+endlegend
+@enduml

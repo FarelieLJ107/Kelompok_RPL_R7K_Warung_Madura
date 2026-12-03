@@ -1,0 +1,28 @@
+@startuml AD_UC19
+' AD-19 Activity Diagram Mengelola Akun Pegawai
+' Use case : UC-19 Mengelola Akun Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-40, FR-45, NFR-21 (SRS Tugas 2)
+title AD-19 Activity Diagram Mengelola Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih menu Kelola Akun Pegawai;
+|Sistem|
+:Mengambil data akun berperan Pegawai;
+if (Akun Pegawai ada?) then (Ya)
+  :Menampilkan tabel akun (nama, username) dan tombol aksi;
+else (Tidak)
+  :Menampilkan pesan “Belum ada akun Pegawai”;
+endif
+|Pemilik|
+:Memilih aksi: tambah akun, reset password, atau hapus akun;
+stop
+@enduml

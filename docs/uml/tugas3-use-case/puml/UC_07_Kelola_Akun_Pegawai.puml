@@ -1,0 +1,46 @@
+@startuml UC_07_Kelola_Akun_Pegawai
+' Use Case Diagram Kelola Akun Pegawai (M6)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Studi kasus : Warung Madura Berkah Bersama
+' Cakupan : Menu M6 Kelola Akun Pegawai
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+
+title Use Case Diagram Kelola Akun Pegawai (M6)
+
+' ===== Aktor =====
+actor "Pemilik" as Pemilik
+
+' ===== Batas sistem dan use case =====
+rectangle "Aplikasi Kasir dan Manajemen Stok Warung" {
+  usecase "Mengelola Akun\nPegawai" as UC19
+  usecase "Menambah Akun\nPegawai" as UC20
+  usecase "Mereset Password\nPegawai" as UC21
+  usecase "Menghapus Akun\nPegawai" as UC22
+  usecase "Login" as UC01
+}
+
+' ===== Asosiasi aktor - use case =====
+Pemilik -- UC01
+Pemilik -- UC19
+
+' ===== Include: use case yang wajib dijalankan (panah ke use case yang dibutuhkan) =====
+UC19 ..> UC01 : <<include>>
+
+' ===== Generalisasi: use case khusus ke use case umum =====
+UC20 --|> UC19
+UC21 --|> UC19
+UC22 --|> UC19
+
+@enduml

@@ -1,0 +1,33 @@
+@startuml SD_UC11
+' SD-11 Sequence Diagram Melihat Detail Transaksi
+' Dibuat dari : AD-11 (activity diagram) dan UC-11 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M3 Riwayat Transaksi
+' Kebutuhan   : FR-24, FR-25 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-11 Sequence Diagram Melihat Detail Transaksi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "RiwayatTransaksiUI" as UI
+control "TransaksiController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. pilihTransaksi(idTransaksi)
+UI -> C : 2. getDetail(idTransaksi)
+C -> T : 3. getById(idTransaksi)
+T --> C : 4. dataTransaksi
+C -> C : 5. cekAksesTransaksi(dataTransaksi)
+alt Pemilik atau pencatat transaksi
+  C -> D : 6. getByTransaksi(idTransaksi)
+  D --> C : 7. daftarItem
+  C --> UI : 8. dataDetail
+  UI --> A : 9. tampilkanDetailTransaksi()
+  ref over A, D : Menampilkan Struk (SD-07)
+else bukan pencatat (Pegawai lain)
+  C --> UI : 6. aksesDitolak
+  UI --> A : 7. tampilkanPesanAksesDitolak()
+end
+@enduml

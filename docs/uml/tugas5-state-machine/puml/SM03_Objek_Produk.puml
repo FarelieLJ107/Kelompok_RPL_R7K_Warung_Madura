@@ -1,0 +1,76 @@
+@startuml SM03_Objek_Produk
+' =====================================================================
+' SM-03  State Machine Diagram Objek Produk (Status Stok)
+' Proyek : Pengembangan Aplikasi Kasir dan Manajemen Stok Warung Berbasis Web
+' Sumber : UC-03, UC-04, UC-12 s.d. UC-17 (Tugas 3), AD/SD-12 s.d. SD-16 (Tugas 4),
+'          FR-11, FR-20, FR-26 s.d. FR-31, FR-33, FR-39, NFR-06, NFR-23, NFR-26 (SRS Tugas 2)
+' Format label transisi : event [guard] / aksi
+' =====================================================================
+title STATE MACHINE DIAGRAM SM-03\nOBJEK PRODUK (STATUS STOK)
+hide empty description
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BorderColor #333333
+  ArrowColor #333333
+  FontStyle bold
+}
+
+state "Objek : Produk" as OBJ {
+
+  state "Draf Produk" as D0 #FFF4D6
+  D0 : Pemilik mengisi form tambah produk
+
+  ' ---------- Pseudostate choice: menentukan status stok ----------
+  state CS <<choice>>
+  note left of CS : cek stok\n(tentukanStatusStok)
+
+  ' ---------- Composite state: produk terdaftar ----------
+  state "Terdaftar (Dapat Dijual)" as TD #E3EEFB {
+    state "Tersedia" as A #E6F4E1
+    A : stok > stok minimum
+    state "Menipis" as B #FDEBDD
+    B : 0 < stok ≤ stok minimum;
+    B : tampil pada daftar stok menipis
+    state "Habis" as C #FBE3E1
+    C : stok = 0; tampil pada daftar
+    C : stok habis; tidak dapat dijual
+  }
+
+  note right of TD
+    Tampil di tabel produk dan dapat dicari di Kasir
+    ----
+    <i>internal transition</i> [T9] (UC-14, FR-29, NFR-23):
+    ubah data produk [valid] / perbarui data
+  end note
+
+  state "Produk Dihapus" as X #F1F2F4
+  X : Tidak tampil di tabel produk dan Kasir;
+  X : tetap tercatat pada riwayat dan laporan
+
+  state F1 <<end>>
+  state F2 <<end>>
+
+  ' ---------- Transisi ----------
+  ' [T1] (UC-13)
+  [*] --> D0 : klik Tambah Produk
+  ' [T2] (UC-13 A.1, FR-28)
+  D0 --> D0 : klik Simpan [data tidak valid]\n/ tampilkan pesan kesalahan
+  ' [T3] (UC-13 A.2)
+  D0 --> F1 : klik Batal
+  ' [T4] (UC-13, FR-27, FR-28)
+  D0 --> CS : klik Simpan [data valid]\n/ simpan produk
+  ' [T5] (UC-12, FR-33)
+  CS --> A : [stok > minimum]
+  ' [T6] (UC-12, FR-33, FR-11)
+  CS --> B : [0 < stok ≤ minimum]
+  ' [T7] (UC-12, FR-33, FR-11)
+  CS --> C : [stok = 0]
+  ' [T8] (UC-04, UC-14, UC-16; FR-20, FR-29, FR-30) berlaku dari Tersedia, Menipis, maupun Habis
+  TD --> CS : stok / stok minimum berubah\n/ tentukan ulang status
+  ' [T10] (UC-15, FR-31, NFR-06)
+  TD --> X : klik Hapus [dikonfirmasi]\n/ hapus dari daftar produk
+  ' [T11] (UC-15, NFR-06)
+  X --> F2
+}
+@enduml

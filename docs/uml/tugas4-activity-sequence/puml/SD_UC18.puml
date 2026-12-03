@@ -1,0 +1,33 @@
+@startuml SD_UC18
+' SD-18 Sequence Diagram Memilih Periode Laporan
+' Dibuat dari : AD-18 (activity diagram) dan UC-18 (use case)
+' Aktor       : Pemilik
+' Menu        : M5 Laporan
+' Kebutuhan   : FR-34, FR-35 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-18 Sequence Diagram Memilih Periode Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "LaporanUI" as UI
+control "LaporanController" as C
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. pilihTanggal(tglAwal, tglAkhir)
+A -> UI : 2. klikTampilkan()
+UI -> C : 3. getLaporan(tglAwal, tglAkhir)
+C -> C : 4. validasiPeriode(tglAwal, tglAkhir)
+alt tglAwal ≤ tglAkhir
+  C -> T : 5. getRingkasan(periode)
+  T --> C : 6. ringkasanPeriode
+  C -> D : 7. getPenjualanPerProduk(periode)
+  D --> C : 8. rincianDanTerlaris
+  C --> UI : 9. dataLaporan
+  UI --> A : 10. tampilkanLaporan()
+else tglAwal > tglAkhir
+  C --> UI : 5. periodeTidakValid
+  UI --> A : 6. tampilkanPesanError()
+end
+@enduml

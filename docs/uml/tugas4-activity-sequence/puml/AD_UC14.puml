@@ -1,0 +1,37 @@
+@startuml AD_UC14
+' AD-14 Activity Diagram Mengubah Produk
+' Use case : UC-14 Mengubah Produk (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-28, FR-29, NFR-23 (SRS Tugas 2)
+title AD-14 Activity Diagram Mengubah Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Ubah pada produk yang dipilih;
+|Sistem|
+:Menampilkan form ubah berisi data produk saat ini;
+|Pemilik|
+:Mengubah data yang diperlukan;
+if (Simpan atau Batal?) then (Simpan)
+|Sistem|
+  :Memvalidasi data produk;
+  if (Data valid dan kode tidak dipakai produk lain?) then (Ya)
+    :Memperbarui data produk di database;
+    :Menampilkan pesan data berhasil diubah;
+  else (Tidak)
+    :Menampilkan pesan kesalahan sesuai kolom;
+    stop
+  endif
+else (Batal)
+  :Kembali ke tabel produk, data tidak berubah;
+  stop
+endif
+stop
+@enduml

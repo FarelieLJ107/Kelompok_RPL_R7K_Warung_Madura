@@ -1,0 +1,22 @@
+@startuml AD_UC02
+' AD-02 Activity Diagram Logout
+' Use case : UC-02 Logout (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : Semua halaman
+' Kebutuhan: FR-04, NFR-10 (SRS Tugas 2)
+title AD-02 Activity Diagram Logout
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Menekan tombol Logout pada menu navigasi;
+|Sistem|
+:Menghapus sesi login pengguna;
+:Menampilkan halaman Login;
+stop
+@enduml

@@ -1,0 +1,22 @@
+@startuml SD_UC02
+' SD-02 Sequence Diagram Logout
+' Dibuat dari : AD-02 (activity diagram) dan UC-02 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : Semua halaman
+' Kebutuhan   : FR-04, NFR-10 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-02 Sequence Diagram Logout
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "NavigasiUI" as UI
+control "AuthController" as C
+boundary "LoginUI" as L
+A -> UI : 1. klikLogout()
+UI -> C : 2. logout()
+C -> C : 3. hapusSesi()
+C -> L : 4. arahkanKeLogin()
+L --> A : 5. tampilkanFormLogin()
+@enduml

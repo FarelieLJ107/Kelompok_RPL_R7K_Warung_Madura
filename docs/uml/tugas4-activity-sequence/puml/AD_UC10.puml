@@ -1,0 +1,32 @@
+@startuml AD_UC10
+' AD-10 Activity Diagram Menyaring Transaksi per Tanggal
+' Use case : UC-10 Menyaring Transaksi per Tanggal (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M3 Riwayat Transaksi
+' Kebutuhan: FR-23 (SRS Tugas 2)
+title AD-10 Activity Diagram Menyaring Transaksi per Tanggal
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Memilih tanggal awal dan tanggal akhir;
+:Menekan tombol Tampilkan;
+|Sistem|
+if (Tanggal awal ≤ tanggal akhir?) then (Ya)
+  :Mengambil transaksi pada rentang tanggal sesuai hak akses;
+  if (Ada transaksi?) then (Ya)
+    :Menampilkan daftar transaksi hasil penyaringan;
+  else (Tidak)
+    :Menampilkan pesan “Tidak ada transaksi pada periode ini”;
+  endif
+else (Tidak)
+  :Menampilkan pesan kesalahan tanggal;
+  stop
+endif
+stop
+@enduml

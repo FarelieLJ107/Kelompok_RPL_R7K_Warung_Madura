@@ -1,0 +1,29 @@
+@startuml AD_UC08
+' AD-08 Activity Diagram Mencetak Struk
+' Use case : UC-08 Mencetak Struk (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan: FR-21 (SRS Tugas 2)
+title AD-08 Activity Diagram Mencetak Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Menekan tombol Cetak pada halaman struk;
+|Sistem|
+:Membuka dialog cetak browser;
+|Pemilik, Pegawai|
+if (Lanjut mencetak?) then (Ya)
+  :Memilih printer dan menekan Cetak;
+|Sistem|
+  :Mengirim struk ke printer;
+else (Tidak)
+  :Menutup dialog dan tetap menampilkan struk;
+endif
+stop
+@enduml

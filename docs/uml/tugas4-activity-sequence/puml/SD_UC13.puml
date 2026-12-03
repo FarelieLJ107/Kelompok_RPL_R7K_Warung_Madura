@@ -1,0 +1,40 @@
+@startuml SD_UC13
+' SD-13 Sequence Diagram Menambah Produk
+' Dibuat dari : AD-13 (activity diagram) dan UC-13 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-27, FR-28 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-13 Sequence Diagram Menambah Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. klikTambahProduk()
+UI --> A : 2. tampilkanFormTambahProduk()
+A -> UI : 3. isiDataProduk(data)
+alt Simpan
+  A -> UI : 4. klikSimpan()
+  UI -> C : 5. tambahProduk(data)
+  C -> C : 6. cekHakAkses(Pemilik)
+  C -> C : 7. validasiData(data)
+  C -> E : 8. cekKodeUnik(kode, null)
+  E --> C : 9. hasilCek
+  alt data valid
+    C -> E : 10. simpan(data)
+    E --> C : 11. berhasil
+    C --> UI : 12. pesanBerhasil
+    UI --> A : 13. tampilkanPesanBerhasil()
+  else data tidak valid
+    C --> UI : 10. pesanKesalahan
+    UI --> A : 11. tampilkanPesanKesalahan()
+  end
+else Batal
+  A -> UI : 4. klikBatal()
+  UI --> A : 5. tampilkanTabelProduk()
+end
+@enduml

@@ -1,0 +1,27 @@
+@startuml SD_UC08
+' SD-08 Sequence Diagram Mencetak Struk
+' Dibuat dari : AD-08 (activity diagram) dan UC-08 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir, M3 Riwayat Transaksi
+' Kebutuhan   : FR-21 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-08 Sequence Diagram Mencetak Struk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "StrukUI" as UI
+boundary "DialogCetakBrowser" as B
+A -> UI : 1. klikCetak()
+UI -> B : 2. bukaDialogCetak()
+B --> A : 3. tampilkanDialogCetak()
+alt pengguna mencetak
+  A -> B : 4. pilihPrinterDanCetak()
+  B -> B : 5. kirimKePrinter()
+else pengguna membatalkan
+  A -> B : 4. batalkanCetak()
+  B --> UI : 5. dialogDitutup
+  UI --> A : 6. tampilkanStruk()
+end
+@enduml

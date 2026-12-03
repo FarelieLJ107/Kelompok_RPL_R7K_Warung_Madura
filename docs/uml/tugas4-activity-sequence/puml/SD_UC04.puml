@@ -1,0 +1,61 @@
+@startuml SD_UC04
+' SD-04 Sequence Diagram Melakukan Transaksi Penjualan
+' Dibuat dari : AD-04 (activity diagram) dan UC-04 (use case)
+' Aktor       : Pemilik, Pegawai
+' Menu        : M2 Kasir
+' Kebutuhan   : FR-13, FR-14, FR-16, FR-18–FR-20 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-04 Sequence Diagram Melakukan Transaksi Penjualan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik, Pegawai" as A
+boundary "KasirUI" as UI
+control "TransaksiController" as C
+entity "Produk" as E
+entity "Transaksi" as T
+entity "DetailTransaksi" as D
+A -> UI : 1. pilihMenuKasir()
+UI --> A : 2. tampilkanHalamanKasir()
+loop masih ada barang
+  ref over A, UI : Mencari Produk (SD-05)
+  A -> UI : 3. pilihProduk(idProduk, jumlah)
+  alt jumlah ≤ stok
+    UI -> UI : 4. tambahKeDaftarBelanja(idProduk, jumlah)
+    ref over A, UI : Menghitung Total dan Kembalian (SD-06)
+  else jumlah > stok
+    UI --> A : 4. tampilkanSisaStok()
+  end
+end
+A -> UI : 5. inputUangDibayar(uang)
+ref over A, UI : Menghitung Total dan Kembalian (SD-06)
+A -> UI : 6. klikSimpanTransaksi()
+UI -> C : 7. simpanTransaksi(daftarBelanja, uangDibayar)
+C -> C : 8. cekHakAkses(Pemilik, Pegawai)
+C -> C : 9. validasiTransaksi(daftarBelanja, uangDibayar)
+alt daftar kosong atau uang < total
+  C --> UI : 10. pesanKesalahan
+  UI --> A : 11. tampilkanPesanError()
+else data valid
+  C -> E : 10. cekStok(daftarBelanja)
+  E --> C : 11. statusStok
+  alt stok mencukupi
+    C -> C : 12. getIdPenggunaSesi()
+    C -> T : 13. buatNomorTransaksi(tanggal)
+    T --> C : 14. noTransaksi
+    C -> T : 15. simpan(dataTransaksi)
+    T --> C : 16. idTransaksi
+    C -> D : 17. simpan(idTransaksi, daftarItem)
+    loop setiap item pada daftar belanja
+      C -> E : 18. kurangiStok(idProduk, jumlah)
+    end
+    C --> UI : 19. transaksiTersimpan(idTransaksi)
+    ref over A, C : Menampilkan Struk (SD-07)
+  else stok tidak mencukupi
+    C -> C : 12. batalkanPenyimpanan()
+    C --> UI : 13. pesanSisaStok
+    UI --> A : 14. tampilkanSisaStok()
+  end
+end
+@enduml

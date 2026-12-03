@@ -1,0 +1,30 @@
+@startuml SD_UC12
+' SD-12 Sequence Diagram Mengelola Produk & Stok
+' Dibuat dari : AD-12 (activity diagram) dan UC-12 (use case)
+' Aktor       : Pemilik
+' Menu        : M4 Produk & Stok
+' Kebutuhan   : FR-26, FR-33, NFR-19, NFR-26 (SRS Tugas 2)
+' Nama method : sesuai CD-01/CD-02 Tugas 6 dan kode Tugas 10
+title SD-12 Sequence Diagram Mengelola Produk & Stok
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+hide footbox
+actor "Pemilik" as A
+boundary "ProdukUI" as UI
+control "ProdukController" as C
+entity "Produk" as E
+A -> UI : 1. pilihMenuProdukStok()
+UI -> C : 2. getDaftarProduk(kataKunci = "")
+C -> C : 3. cekHakAkses(Pemilik)
+C -> E : 4. getSemua()
+E --> C : 5. daftarProduk
+alt data produk ada
+  C -> C : 6. tentukanStatusStok()
+  C --> UI : 7. daftarProduk
+  UI --> A : 8. tampilkanTabelProduk()
+else data produk kosong
+  C --> UI : 6. hasilKosong
+  UI --> A : 7. tampilkanPesanBelumAdaProduk()
+end
+@enduml

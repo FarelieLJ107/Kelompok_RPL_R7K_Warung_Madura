@@ -1,0 +1,29 @@
+@startuml AD_UC22
+' AD-22 Activity Diagram Menghapus Akun Pegawai
+' Use case : UC-22 Menghapus Akun Pegawai (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M6 Kelola Akun Pegawai
+' Kebutuhan: FR-44, NFR-06 (SRS Tugas 2)
+title AD-22 Activity Diagram Menghapus Akun Pegawai
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Hapus pada akun Pegawai;
+|Sistem|
+:Menampilkan konfirmasi penghapusan;
+|Pemilik|
+if (Konfirmasi hapus?) then (Ya)
+|Sistem|
+  :Menghapus akun sehingga tidak dapat login;
+  :Menampilkan pesan akun berhasil dihapus;
+else (Tidak)
+  :Kembali ke tabel akun tanpa menghapus;
+endif
+stop
+@enduml

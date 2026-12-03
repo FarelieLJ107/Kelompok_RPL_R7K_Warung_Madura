@@ -1,0 +1,29 @@
+@startuml AD_UC15
+' AD-15 Activity Diagram Menghapus Produk
+' Use case : UC-15 Menghapus Produk (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M4 Produk & Stok
+' Kebutuhan: FR-31, NFR-06 (SRS Tugas 2)
+title AD-15 Activity Diagram Menghapus Produk
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Menekan tombol Hapus pada produk yang dipilih;
+|Sistem|
+:Menampilkan konfirmasi penghapusan;
+|Pemilik|
+if (Konfirmasi hapus?) then (Ya)
+|Sistem|
+  :Menghapus produk dari daftar produk;
+  :Menampilkan pesan data berhasil dihapus;
+else (Tidak)
+  :Kembali ke tabel produk tanpa menghapus;
+endif
+stop
+@enduml

@@ -1,0 +1,28 @@
+@startuml AD_UC18
+' AD-18 Activity Diagram Memilih Periode Laporan
+' Use case : UC-18 Memilih Periode Laporan (Tugas 3)
+' Aktor    : Pemilik
+' Menu     : M5 Laporan
+' Kebutuhan: FR-34, FR-35 (SRS Tugas 2)
+title AD-18 Activity Diagram Memilih Periode Laporan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik|
+|Sistem|
+|Pemilik|
+start
+:Memilih tanggal awal dan tanggal akhir;
+:Menekan tombol Tampilkan;
+|Sistem|
+if (Tanggal awal ≤ tanggal akhir?) then (Ya)
+  :Mengambil data transaksi pada periode;
+  :Menampilkan laporan untuk periode tersebut;
+else (Tidak)
+  :Menampilkan pesan “Tanggal awal tidak boleh melebihi tanggal akhir”;
+  :Tetap menampilkan laporan sebelumnya;
+endif
+stop
+@enduml

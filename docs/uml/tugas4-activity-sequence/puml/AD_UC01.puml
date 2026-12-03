@@ -1,0 +1,37 @@
+@startuml AD_UC01
+' AD-01 Activity Diagram Login
+' Use case : UC-01 Login (Tugas 3)
+' Aktor    : Pemilik, Pegawai
+' Menu     : Halaman Login
+' Kebutuhan: FR-01–FR-03, FR-05–FR-08 (SRS Tugas 2)
+title AD-01 Activity Diagram Login
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #222222
+skinparam SwimlaneTitleFontStyle bold
+|Pemilik, Pegawai|
+|Sistem|
+|Pemilik, Pegawai|
+start
+:Membuka halaman Login;
+|Sistem|
+:Menampilkan form login;
+|Pemilik, Pegawai|
+:Memasukkan username dan password;
+:Menekan tombol Masuk;
+|Sistem|
+:Memverifikasi username dan password pada database;
+if (Data valid?) then (Ya)
+  :Membuat sesi login;
+  if (Peran pengguna?) then (Pemilik)
+    :Menampilkan halaman Dashboard;
+  else (Pegawai)
+    :Menampilkan halaman Kasir;
+  endif
+else (Tidak)
+  :Menampilkan pesan “Username atau password salah”;
+  stop
+endif
+stop
+@enduml
